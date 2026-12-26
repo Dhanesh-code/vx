@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="316" viewBox="0 0 880 316" fill="none">
+  <g transform="translate(0, 0)">
+    <rect width="430" height="148" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="24" y="22" width="28" height="2.5" rx="1.25" fill="#0891B2"/>
+    <text x="406" y="27" text-anchor="end" font-family="Consolas, Menlo, monospace" font-size="9.5" fill="#64748B">SEARCH</text>
+    <text x="24" y="54" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#0F172A">Fast Code &amp; File Search</text>
+    <text x="24" y="78" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="12.2" fill="#475569">Regex, literal, smart-case, word, invert &amp; multiline (-U).</text>
+    <text x="24" y="98" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="12.2" fill="#475569">Type/neg-globs, multi-root, .gz/.zip (-z), dry-run replace.</text>
+    <text x="24" y="124" font-family="Consolas, Menlo, monospace" font-size="10" fill="#0891B2">-F · -i/-S · -w · -v · -t/-T · -g !neg · -A/-B/-C · -o --unique</text>
+  </g>
+
+  <g transform="translate(450, 0)">
+    <rect width="430" height="148" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="24" y="22" width="28" height="2.5" rx="1.25" fill="#2563EB"/>
+    <text x="406" y="27" text-anchor="end" font-family="Consolas, Menlo, monospace" font-size="9.5" fill="#64748B">NAVIGATION</text>
+    <text x="24" y="54" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#0F172A">Structural Code Intelligence</text>
+    <text x="24" y="78" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="12.2" fill="#475569">1-call blast radius (defs, body slice, callers &amp; tests).</text>
+    <text x="24" y="98" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="12.2" fill="#475569">Repo symbol maps, enclosing fn, git-dirty &amp; code-only filters.</text>
+    <text x="24" y="124" font-family="Consolas, Menlo, monospace" font-size="10" fill="#2563EB">impact · refs · slice · outline · ctx --symbols · --changed</text>
+  </g>
+
+  <g transform="translate(0, 168)">
+    <rect width="430" height="148" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="24" y="22" width="28" height="2.5" rx="1.25" fill="#2563EB"/>
+    <text x="406" y="27" text-anchor="end" font-family="Consolas, Menlo, monospace" font-size="9.5" fill="#64748B">AGENT · MCP</text>
+    <text x="24" y="54" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#0F172A">Built for AI Context Budgets</text>
+    <text x="24" y="78" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="12.2" fill="#475569">Up to 24 cmds in one batch --dedupe call. Repeat reads return</text>
+    <text x="24" y="98" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="12.2" fill="#475569">=seen stubs in 0.01 ms. Auto-hints (# next:) on truncation.</text>
+    <text x="24" y="124" font-family="Consolas, Menlo, monospace" font-size="10" fill="#2563EB">vx mcp · structuredContent · --summary --rank · --budget · --all</text>
+  </g>
+
+  <g transform="translate(450, 168)">
+    <rect width="430" height="148" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="24" y="22" width="28" height="2.5" rx="1.25" fill="#0891B2"/>
+    <text x="406" y="27" text-anchor="end" font-family="Consolas, Menlo, monospace" font-size="9.5" fill="#64748B">SAFETY · OPS</text>
+    <text x="24" y="54" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#0F172A">Repo Hygiene &amp; Hardened Sandbox</text>
+    <text x="24" y="78" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="12.2" fill="#475569">Disk bloat, duplicate files, change marks &amp; wait triggers.</text>
+    <text x="24" y="98" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="12.2" fill="#475569">Read-only, zero telemetry, hard secret &amp; symlink deny-list.</text>
+    <text x="24" y="124" font-family="Consolas, Menlo, monospace" font-size="10" fill="#0891B2">map · bloat · dupes · since · wait · policy · SHA-256</text>
+  </g>
+</svg>

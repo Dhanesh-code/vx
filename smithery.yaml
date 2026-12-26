@@ -1,0 +1,16 @@
+# Smithery.ai configuration for vx (stdio MCP server)
+# Requires `vx` (and `vortex-agentd` beside it) installed via:
+#   Windows:       irm https://raw.githubusercontent.com/Dhanesh-code/vx/main/install.ps1 | iex
+#   macOS / Linux: curl -fsSL https://raw.githubusercontent.com/Dhanesh-code/vx/main/install.sh | sh
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties: {}
+    additionalProperties: false
+  commandFunction: |-
+    () => ({
+      command: 'vx',
+      args: ['mcp']
+    })
+  exampleConfig: {}

@@ -1,0 +1,233 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg">
+    <img alt="vx — local code search CLI and MCP server for AI coding agents" src="./assets/hero-dark.svg" width="100%">
+  </picture>
+</p>
+
+<p align="center">
+  <a href="https://github.com/Dhanesh-code/vx/releases/latest">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/btn-dl-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/btn-dl-light.svg">
+      <img alt="Download v1.1.0" src="./assets/btn-dl-dark.svg" height="36">
+    </picture>
+  </a>&nbsp;&nbsp;
+  <a href="#one-click-ai-agent-setup">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/btn-setup-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/btn-setup-light.svg">
+      <img alt="Agent Setup" src="./assets/btn-setup-dark.svg" height="36">
+    </picture>
+  </a>&nbsp;&nbsp;
+  <a href="#everything-vx-brings">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/btn-feat-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/btn-feat-light.svg">
+      <img alt="Features" src="./assets/btn-feat-dark.svg" height="36">
+    </picture>
+  </a>&nbsp;&nbsp;
+  <a href="./BENCHMARKS.md">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/btn-bench-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/btn-bench-light.svg">
+      <img alt="Benchmarks" src="./assets/btn-bench-dark.svg" height="36">
+    </picture>
+  </a>&nbsp;&nbsp;
+  <a href="#security--privacy">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/btn-sec-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/btn-sec-light.svg">
+      <img alt="Security" src="./assets/btn-sec-dark.svg" height="36">
+    </picture>
+  </a>
+</p>
+
+<br>
+
+## One-Click AI Agent Setup
+
+Copy and paste into **Claude Code, Cursor, Codex, Antigravity, Windsurf, or Cline**:
+
+```text
+Install & configure `vx` (read-only local code search CLI + MCP server):
+
+1. Install for my OS & arch (auto-verifies SHA-256):
+   Windows (no admin):
+     irm https://raw.githubusercontent.com/Dhanesh-code/vx/main/install.ps1 | iex
+   macOS (arm64) / Linux (x86_64):
+     curl -fsSL https://raw.githubusercontent.com/Dhanesh-code/vx/main/install.sh | sh
+
+2. Verify `vx --version` and `vx ping` succeed.
+   Fallback full paths if PATH isn't refreshed yet:
+     Windows: %LOCALAPPDATA%\Programs\VortexVX\vx.exe
+     macOS / Linux: ~/.local/bin/vx
+
+3. Add `vx` to my MCP config (keep existing servers intact):
+     { "mcpServers": { "vortex": { "command": "vx", "args": ["mcp"] } } }
+
+4. Smoke-test with `ctx . --symbols` or `ping`, then remind me to reload.
+
+5. Prefer this workflow when searching code:
+     ctx . --symbols
+       -> impact <sym> -r .   (or grep <pat> -r . --summary --rank)
+       -> slice <file> <start>-<end>
+       -> batch --dedupe "<cmd1>" "<cmd2>"
+```
+
+<br>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/workflow-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/workflow-light.svg">
+    <img alt="Recommended agent workflow" src="./assets/workflow-dark.svg" width="100%">
+  </picture>
+</p>
+
+<br>
+
+## Everything `vx` Brings
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/features-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/features-light.svg">
+    <img alt="vx feature overview" src="./assets/features-dark.svg" width="100%">
+  </picture>
+</p>
+
+<br>
+
+### Token &amp; Call Efficiency (Measured)
+- **Faster repeat lookups:** Sub-millisecond to low-millisecond warm searches across `torvalds/linux` and `rust-lang/rust`.
+- **Smaller output (context-matched):** In `LocBench`-style A/B runs vs raw `rg`, `vx` saved **`51.0%`** output tokens on symbol localization (`batch --dedupe`), **`92.7%`** on ranked summaries (`--summary --rank`), and **`99.97%`** on cold orientation + search (`625` vs `2,148,264` raw tokens).
+- **Session repeat-read dedupe:** Re-reading an unchanged `slice`/`outline` inside one MCP session returns a tiny `=seen` stub (`0.01 ms`) instead of re-sending the file; pass `--fresh` to bypass.
+- **Silent-skip transparency:** Every search header reports exact `bin_skip`, `sz_skip`, and `ign_skip` counts so nothing disappears silently.
+- **Zero-guess recovery:** Truncated results include `# next:` hints pointing directly to narrower flags (`--summary --rank`, `-t`, `-g`, `--changed`) or `--all` / `-b N`.
+
+<br>
+
+## Verified Benchmarks
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/bench-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/bench-light.svg">
+    <img alt="vx vs ripgrep benchmark comparison" src="./assets/bench-dark.svg" width="100%">
+  </picture>
+</p>
+
+> Full **Windows local**, **Linux CI**, and **macOS ARM64 CI** tables (cold index, `S1–S7` single-file, `1 GB` scan, token A/B, and **honest caveats**): see **[BENCHMARKS.md](./BENCHMARKS.md)**.
+
+<br>
+
+## Install
+
+| Platform | Command | Archive Size |
+| :--- | :--- | ---: |
+| **Windows** (x86_64, no admin) | `irm https://raw.githubusercontent.com/Dhanesh-code/vx/main/install.ps1 \| iex` | `958 KB` |
+| **Linux** (x86_64) | `curl -fsSL https://raw.githubusercontent.com/Dhanesh-code/vx/main/install.sh \| sh` | `778 KB` |
+| **macOS** (arm64) | `curl -fsSL https://raw.githubusercontent.com/Dhanesh-code/vx/main/install.sh \| sh` | `674 KB` |
+
+Package manifests: [`scoop/vx.json`](./scoop/vx.json) · [`homebrew/vx.rb`](./homebrew/vx.rb) · [All Releases &amp; `SHA256SUMS.txt`](https://github.com/Dhanesh-code/vx/releases/latest)
+
+<details>
+<summary><strong>Manual MCP Config &amp; SHA-256 Verification</strong></summary>
+
+```json
+{
+  "mcpServers": {
+    "vortex": {
+      "command": "vx",
+      "args": ["mcp"]
+    }
+  }
+}
+```
+
+Windows:
+```powershell
+Get-FileHash .\vx-windows-x86_64.zip -Algorithm SHA256
+```
+
+macOS / Linux:
+```sh
+shasum -a 256 -c SHA256SUMS.txt
+```
+</details>
+
+<br>
+
+## Complete Command &amp; Flag Reference
+
+<details open>
+<summary><strong>Core Search &amp; Code Navigation</strong></summary>
+
+| Command | What It Does |
+| :--- | :--- |
+| `vx ctx [DIR] [--symbols] [-b TOK]` | One-shot repo map, extension histogram &amp; optional top symbols |
+| `vx impact <sym> [-r DIR] [-t TYPE] [-b TOK]` | Single-call blast radius: definitions, compact body slice, imports, callers &amp; tests |
+| `vx refs <sym> [DIR] [-t TYPE] [--changed]` | Grouped definitions, imports, callers (with enclosing fn) &amp; tests |
+| `vx slice <file> <start>-<end> [--fresh]` | Read-only line-numbered range reader (with session `=seen` dedupe in MCP) |
+| `vx outline <file\|DIR> [--fresh]` | Multi-language symbol/declaration skeleton |
+| `vx grep <pat> [FILE\|DIR\|-] [flags]` | Fast regex/literal search across directories, single files, multi-roots, or stdin |
+| `vx batch [--dedupe] '<c1>' '<c2>' ...` | Run up to 24 commands in one call, dropping duplicate `path:ln` rows |
+| `vx search <q> [--root DIR] [--changed]` | Ranked/paginated file discovery (`--sort`, `--cursor @c:N`, `--fmt toon\|tsv\|paths\|json\|jsonl`) |
+
+</details>
+
+<details>
+<summary><strong>All `vx grep` Flags</strong></summary>
+
+- **Matching:** `-F` (literal), `-i` (ignore case), `-S` (smart case), `-s` (case sensitive), `-w` (whole word), `-v` (invert), `-U` (multiline), `--multiline-dotall`, `--regexp P`, `-f FILE` (pattern file)
+- **Scope &amp; Filtering:** `-r <DIR|FILE>`, `--roots D1,D2`, `-t TYPE`, `-T TYPE`, `--ext rs,toml`, `-g PAT` (including `!neg`), `--changed` (git-dirty files only), `--no-comments`, `--profile code|all`, `-u/-uu/-uuu`, `--max-filesize SZ`, `-z` (`.gz`/`.zip`)
+- **Output Shaping:** `--summary`, `--rank`, `--block`/`--fn` (enclosing function), `-l` (files only), `--files-without-match`, `-c` (count lines), `--count-matches`, `-o` (only matching), `--unique`, `-A N` / `-B N` / `-C N` (context up to 50 lines), `--col`, `--trim`, `--sort path`, `--replace TMPL` (dry-run preview), `--fmt jsonl`, `--stats`, `-m N`, `-b TOK` / `--budget TOK`, `--all` (unclipped budget)
+
+</details>
+
+<details>
+<summary><strong>Repo Hygiene, Watching &amp; System Commands</strong></summary>
+
+| Command | What It Does |
+| :--- | :--- |
+| `vx map [DIR] [--depth N] [--top N]` | Directory structure overview |
+| `vx bloat [DIR] [--top N]` | Largest files and folders |
+| `vx dupes [DIR] [--min-size B] [--max-files N]` | Duplicate file detection |
+| `vx mark` / `vx since <mark\|10m\|1h>` | Track filesystem changes since a mark or duration |
+| `vx wait <path\|glob> [--timeout MS]` | Wait until a matching file event appears |
+| `vx stat <path...>` | Compact file metadata check |
+| `vx refresh [DIR]` | Force live index refresh |
+| `vx policy [--reload]` | Inspect or reload local allow-root / deny policy |
+| `vx install-path [--status\|--remove]` | Add/check/remove `vx` in user `PATH` (no admin) |
+| `vx license [status\|set <KEY>\|clear]` | Offline license activation &amp; beta status |
+| `vx mcp` / `vx ping` / `vx stop` / `vx about` | MCP server, health check, clean shutdown &amp; version info |
+
+</details>
+
+<br>
+
+## Security &amp; Privacy
+
+Because `vx` ships compiled binaries rather than source code, don't just take our word for it — verify it yourself (full guide in **[SECURITY.md](./SECURITY.md)**):
+
+- **Strictly read-only** — never edits or deletes source files.
+- **Zero telemetry &amp; offline** — no outbound network requests (verify on Linux with `unshare -n vx grep main -r .`, or monitor/block sockets on Windows/macOS).
+- **Hard sensitive deny-list** — `.env`, `.ssh/`, `id_rsa`, `client_secret.json`, and credential stores are blocked (including via symlinks and `--allow-sensitive`). Try `vx slice` on a dummy `.env` and confirm it exits with code `77`.
+- **Path-traversal guard &amp; strict MCP annotations** — `../` segments are rejected, and `vx mcp` declares `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, `openWorldHint: false`.
+- **Clean exit codes** — `0` ok · `2` unreachable · `64` usage · `65` bad input · `69` missing/unindexed/not git · `75` timeout · `77` policy denied.
+
+### VirusTotal Scans (`v1.1.0`)
+
+| Platform | Archive | VirusTotal |
+| :--- | :--- | :--- |
+| **Windows** (x86_64) | `vx-windows-x86_64.zip` | [1 / 67](https://www.virustotal.com/gui/file/4b22e7af1f52f4ad224a58599d014dc3eea7834697a9f0e33eb5c90a52fa8ec2) * |
+| **Linux** (x86_64) | `vx-linux-x86_64.tar.gz` | [0 / 63](https://www.virustotal.com/gui/file/d8b0e5ce94c2043093e9e668afeb74b868d80b089cb3c4217ad647ac656933e3) |
+| **macOS** (arm64) | `vx-macos-arm64.tar.gz` | [0 / 63](https://www.virustotal.com/gui/file/14f218e8743dba8282abea78d255b54c01df43df90a1dc6b97b8c37d4a3094c3) |
+
+<sub>* Windows: only <strong>Bkav Pro</strong> reports a generic heuristic flag (<code>W32.Malware.D9490386</code>); the other 66 vendors report clean. All binaries are currently unsigned — verify SHA-256 against <code>SHA256SUMS.txt</code> before running. Full self-verification commands in <a href="./SECURITY.md">SECURITY.md</a>.</sub>
+
+---
+
+<sub>Binary releases only — no source code is published in this repository. Licensed under the [Proprietary Binary License](./LICENSE). © 2026 Dhanesh Singh. All Rights Reserved.</sub>

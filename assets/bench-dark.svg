@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="334" viewBox="0 0 880 334" fill="none">
+  <rect width="880" height="334" rx="14" fill="#0B0F17" stroke="#212A39"/>
+
+  <text x="36" y="34" font-family="Consolas, Menlo, monospace" font-size="10.5" fill="#7D8CA3" letter-spacing="1.6">vx vs ripgrep  ·  LOWER IS BETTER  ·  LINEAR SCALE PER ROW</text>
+  <rect x="666" y="25" width="12" height="8" rx="2" fill="#22D3EE"/>
+  <text x="684" y="33" font-family="Consolas, Menlo, monospace" font-size="10" fill="#CBD5E1">vx</text>
+  <rect x="742" y="25" width="12" height="8" rx="2" fill="#475569"/>
+  <text x="760" y="33" font-family="Consolas, Menlo, monospace" font-size="10" fill="#94A3B8">ripgrep</text>
+  <line x1="36" y1="48" x2="844" y2="48" stroke="#1E2636"/>
+
+  <!-- Row 1: S2-full 274 MB -->
+  <text x="36" y="74" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#E2E8F0">Single-file 274 MB (-c)</text>
+  <text x="232" y="74" font-family="Consolas, Menlo, monospace" font-size="10.5" fill="#64748B">431,006 hits · Windows local</text>
+  <text x="844" y="74" text-anchor="end" font-family="Consolas, Menlo, monospace" font-size="11" font-weight="700" fill="#22D3EE">3.5× faster</text>
+  <rect x="36" y="84" width="148" height="10" rx="5" fill="#22D3EE"/>
+  <text x="194" y="93" font-family="Consolas, Menlo, monospace" font-size="10.5" fill="#F1F5F9">35.1 ms  vx</text>
+  <rect x="36" y="99" width="520" height="10" rx="5" fill="#475569"/>
+  <text x="566" y="108" font-family="Consolas, Menlo, monospace" font-size="10.5" fill="#94A3B8">123.5 ms  ripgrep</text>
+
+  <!-- Row 2: S7-full 1.09 GB -->
+  <text x="36" y="138" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#E2E8F0">Single-file 1.09 GB (-c)</text>
+  <text x="232" y="138" font-family="Consolas, Menlo, monospace" font-size="10.5" fill="#64748B">428 hits · Windows local</text>
+  <text x="844" y="138" text-anchor="end" font-family="Consolas, Menlo, monospace" font-size="11" font-weight="700" fill="#3B82F6">3.5× faster</text>
+  <rect x="36" y="148" width="149" height="10" rx="5" fill="#3B82F6"/>
+  <text x="195" y="157" font-family="Consolas, Menlo, monospace" font-size="10.5" fill="#F1F5F9">115.2 ms  vx</text>
+  <rect x="36" y="163" width="520" height="10" rx="5" fill="#475569"/>
+  <text x="566" y="172" font-family="Consolas, Menlo, monospace" font-size="10.5" fill="#94A3B8">401.2 ms  ripgrep</text>
+
+  <!-- Row 3: S5 no-literal cliff -->
+  <text x="36" y="202" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#E2E8F0">No-literal regex cliff</text>
+  <text x="232" y="202" font-family="Consolas, Menlo, monospace" font-size="10.5" fill="#64748B">[A-Za-z]{30} · Linux CI</text>
+  <text x="844" y="202" text-anchor="end" font-family="Consolas, Menlo, monospace" font-size="11" font-weight="700" fill="#22D3EE">12.6× faster</text>
+  <rect x="36" y="212" width="41" height="10" rx="5" fill="#22D3EE"/>
+  <text x="87" y="221" font-family="Consolas, Menlo, monospace" font-size="10.5" fill="#F1F5F9">24.2 ms  vx</text>
+  <rect x="36" y="227" width="520" height="10" rx="5" fill="#475569"/>
+  <text x="566" y="236" font-family="Consolas, Menlo, monospace" font-size="10.5" fill="#94A3B8">303.9 ms  ripgrep</text>
+
+  <!-- Row 4: Warm repo -->
+  <text x="36" y="266" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#E2E8F0">Warm repo search</text>
+  <text x="232" y="266" font-family="Consolas, Menlo, monospace" font-size="10.5" fill="#64748B">rust-lang/rust 64k+ · Linux CI</text>
+  <text x="844" y="266" text-anchor="end" font-family="Consolas, Menlo, monospace" font-size="11" font-weight="700" fill="#3B82F6">205× faster</text>
+  <rect x="36" y="276" width="5" height="10" rx="2.5" fill="#3B82F6"/>
+  <text x="51" y="285" font-family="Consolas, Menlo, monospace" font-size="10.5" fill="#F1F5F9">1.80 ms  vx (5 px min visible)</text>
+  <rect x="36" y="291" width="520" height="10" rx="5" fill="#475569"/>
+  <text x="566" y="300" font-family="Consolas, Menlo, monospace" font-size="10.5" fill="#94A3B8">367.7 ms  ripgrep</text>
+
+  <text x="36" y="321" font-family="Consolas, Menlo, monospace" font-size="9.5" fill="#64748B">Exact hit parity verified. Apples-to-apples flags. See BENCHMARKS.md for all 3 OSes &amp; honest caveats.</text>
+</svg>

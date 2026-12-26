@@ -1,0 +1,37 @@
+Vortex CLI (`vx`) — Proprietary Binary License
+
+Copyright (c) 2026 Dhanesh Singh. All Rights Reserved.
+
+1. Scope
+   This license governs the compiled `vx` and `vortex-agentd` binaries,
+   install scripts, package manifests, and documentation distributed in
+   this repository ("Software"). No source code license is granted.
+
+2. Permitted Use
+   - During an active beta evaluation period, you may download and run
+     the Software on your own machines for personal or evaluation use.
+   - With a valid paid license key, you may use the Software in accordance
+     with the tier associated with that key.
+
+3. Restrictions
+   Except as expressly permitted by applicable law, you may not:
+   - Reverse engineer, decompile, disassemble, or attempt to derive the
+     source code of the Software.
+   - Redistribute, re-host, sublicense, sell, or bundle the Software
+     without prior written permission from the copyright holder.
+   - Remove, obscure, or alter any copyright or ownership notices.
+   - Circumvent license verification or evaluation period checks.
+
+4. Ownership
+   All rights, title, and interest in and to the Software remain the
+   exclusive property of Dhanesh Singh.
+
+5. Disclaimer of Warranty & Limitation of Liability
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+   EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND
+   NON-INFRINGEMENT. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY
+   CLAIM, DAMAGES, OR OTHER LIABILITY ARISING FROM, OUT OF, OR IN
+   CONNECTION WITH THE SOFTWARE OR THE USE OF THE SOFTWARE.
+
+Contact: https://github.com/Dhanesh-code/vx/issues

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="236" viewBox="0 0 880 236" fill="none">
+  <defs>
+    <pattern id="g" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#192130" stroke-width="0.7"/>
+    </pattern>
+    <radialGradient id="glow" cx="78%" cy="22%" r="52%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.12"/>
+      <stop offset="55%" stop-color="#3B82F6" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#0A0E14" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#22D3EE"/>
+    </linearGradient>
+  </defs>
+  <rect width="880" height="236" rx="14" fill="#0B0F17" stroke="#212A39"/>
+  <rect width="880" height="236" rx="14" fill="url(#g)" opacity="0.55"/>
+  <rect width="880" height="236" rx="14" fill="url(#glow)"/>
+
+  <!-- Left Title Block -->
+  <rect x="44" y="42" width="38" height="3" rx="1.5" fill="url(#accent)"/>
+  <text x="92" y="47" font-family="Consolas, Menlo, monospace" font-size="11" fill="#7D8CA3" letter-spacing="1.6">LOCAL CODE SEARCH  ·  CLI &amp; MCP  ·  v1.1.0</text>
+  <text x="44" y="106" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="48" font-weight="700" fill="#F1F5F9" letter-spacing="-1.2">vx</text>
+  <text x="44" y="138" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="15.5" fill="#94A3B8">Built for AI coding agents to find exact code</text>
+  <text x="44" y="158" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="15.5" fill="#94A3B8">in fewer calls and fewer output tokens.</text>
+
+  <!-- Properly padded metric pills -->
+  <g transform="translate(44, 180)">
+    <rect width="128" height="26" rx="13" fill="#121925" stroke="#263245"/>
+    <circle cx="14" cy="13" r="3" fill="#22D3EE"/>
+    <text x="24" y="17" font-family="Consolas, Menlo, monospace" font-size="10.5" fill="#E2E8F0">0.20 ms MCP</text>
+  </g>
+  <g transform="translate(182, 180)">
+    <rect width="144" height="26" rx="13" fill="#121925" stroke="#263245"/>
+    <text x="14" y="17" font-family="Consolas, Menlo, monospace" font-size="10.5" fill="#E2E8F0">1.80 ms warm repo</text>
+  </g>
+  <g transform="translate(336, 180)">
+    <rect width="110" height="26" rx="13" fill="#121925" stroke="#263245"/>
+    <text x="16" y="17" font-family="Consolas, Menlo, monospace" font-size="10.5" fill="#CBD5E1">Read-only</text>
+  </g>
+
+  <!-- Right Mini Terminal Preview -->
+  <g transform="translate(492, 42)">
+    <rect width="348" height="156" rx="10" fill="#0F1521" stroke="#222C3D"/>
+    <circle cx="16" cy="16" r="3" fill="#334155"/>
+    <circle cx="28" cy="16" r="3" fill="#334155"/>
+    <circle cx="40" cy="16" r="3" fill="#334155"/>
+    <text x="332" y="20" text-anchor="end" font-family="Consolas, Menlo, monospace" font-size="9.5" fill="#475569">terminal</text>
+    <line x1="0" y1="30" x2="348" y2="30" stroke="#1D2636"/>
+
+    <text x="16" y="54" font-family="Consolas, Menlo, monospace" font-size="10.5" fill="#22D3EE">$ vx impact AuthGuard -r .</text>
+    <text x="16" y="76" font-family="Consolas, Menlo, monospace" font-size="10" fill="#64748B">@v1 defs=1 callers=3 tr=0 ms=0.41</text>
+    <text x="16" y="96" font-family="Consolas, Menlo, monospace" font-size="10" fill="#94A3B8"># defs (1)</text>
+    <text x="16" y="112" font-family="Consolas, Menlo, monospace" font-size="10" fill="#E2E8F0">src/auth.rs:42 | pub struct AuthGuard</text>
+    <text x="16" y="130" font-family="Consolas, Menlo, monospace" font-size="10" fill="#94A3B8"># callers (3) + compact # def_slice</text>
+    <text x="16" y="146" font-family="Consolas, Menlo, monospace" font-size="10" fill="#3B82F6">1 call · 353 tokens · 0 writes</text>
+  </g>
+</svg>
