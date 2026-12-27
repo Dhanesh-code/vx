@@ -2,7 +2,13 @@
 
 All notable changes to public `vx` releases are documented here.
 
-## [1.1.0] — 2026-12-26
+## [1.1.1] — 2026-12-27
+
+### Changed
+- Renamed local cache directory and cache file extension to neutral names (no implementation-detail naming on disk).
+- Replaced `v1.1.0` public release cleanly with `v1.1.1`.
+
+## [1.1.0] — 2026-12-26 *(removed &amp; replaced by `v1.1.1`)*
 
 ### Added
 - **Initial public binary release** for Windows (`x86_64`), Linux (`x86_64`), and macOS (`arm64`) with `SHA256SUMS.txt` checksums and user-level installers (`install.ps1`, `install.sh`).

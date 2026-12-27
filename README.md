@@ -11,7 +11,7 @@
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./assets/btn-dl-dark.svg">
       <source media="(prefers-color-scheme: light)" srcset="./assets/btn-dl-light.svg">
-      <img alt="Download v1.1.0" src="./assets/btn-dl-dark.svg" height="36">
+      <img alt="Download v1.1.1" src="./assets/btn-dl-dark.svg" height="36">
     </picture>
   </a>&nbsp;&nbsp;
   <a href="#one-click-ai-agent-setup">
@@ -207,7 +207,7 @@ rm -f ~/.local/bin/vx ~/.local/bin/vortex-agentd
 <details>
 <summary><strong>Troubleshooting &amp; FAQ</strong></summary>
 
-- **Windows SmartScreen or macOS Gatekeeper warning?** Current `v1.1.0` binaries are unsigned. Verify SHA-256 and check the VirusTotal links in [`SECURITY.md`](./SECURITY.md); on macOS you can clear the quarantine flag with `xattr -d com.apple.quarantine ~/.local/bin/vx ~/.local/bin/vortex-agentd`.
+- **Windows SmartScreen or macOS Gatekeeper warning?** Current `v1.1.1` binaries are unsigned. Verify SHA-256 and check the VirusTotal links in [`SECURITY.md`](./SECURITY.md); on macOS you can clear the quarantine flag with `xattr -d com.apple.quarantine ~/.local/bin/vx ~/.local/bin/vortex-agentd`.
 - **`vx: command not found` right after installing?** Restart your terminal/MCP client, or run `install-path` using the full path (`%LOCALAPPDATA%\Programs\VortexVX\vx.exe` on Windows, `~/.local/bin/vx` on macOS/Linux).
 - **Results look stale or want a clean restart?** Run `vx refresh .` to update the active directory, `vx ping` to check health, or `vx stop` to stop the background process cleanly.
 - **MCP config already has other servers?** Merge just the `"vortex"` entry under `"mcpServers"` — don't overwrite existing entries.
@@ -273,15 +273,15 @@ Because `vx` ships compiled binaries rather than source code, don't just take ou
 - **Path-traversal guard &amp; strict MCP annotations** — `../` segments are rejected, and `vx mcp` declares `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, `openWorldHint: false`.
 - **Clean exit codes** — `0` ok · `2` unreachable · `64` usage · `65` bad input · `69` missing/unindexed/not git · `75` timeout · `77` policy denied.
 
-### VirusTotal Scans (`v1.1.0`)
+### Checksums &amp; VirusTotal (`v1.1.1`)
 
-| Platform | Archive | VirusTotal |
-| :--- | :--- | :--- |
-| **Windows** (x86_64) | `vx-windows-x86_64.zip` | [1 / 67](https://www.virustotal.com/gui/file/4b22e7af1f52f4ad224a58599d014dc3eea7834697a9f0e33eb5c90a52fa8ec2) * |
-| **Linux** (x86_64) | `vx-linux-x86_64.tar.gz` | [0 / 63](https://www.virustotal.com/gui/file/d8b0e5ce94c2043093e9e668afeb74b868d80b089cb3c4217ad647ac656933e3) |
-| **macOS** (arm64) | `vx-macos-arm64.tar.gz` | [0 / 63](https://www.virustotal.com/gui/file/14f218e8743dba8282abea78d255b54c01df43df90a1dc6b97b8c37d4a3094c3) |
+| Platform | Archive | SHA-256 | VirusTotal |
+| :--- | :--- | :--- | :--- |
+| **Windows** (x86_64) | `vx-windows-x86_64.zip` | `bf6b4a8d5705a6e46d491c7e87dc3ed32fdece5bb668481dd6ab4cd61d1f4d0f` | Pending scan |
+| **Linux** (x86_64) | `vx-linux-x86_64.tar.gz` | `46efb4fa570f70fa0bc50d050653a68904bb974698a17e921bccc5b92f8ca2c8` | Pending scan |
+| **macOS** (arm64) | `vx-macos-arm64.tar.gz` | `a0b0a1c43dfd13308bcfbf0cd2f9e8edbf854684d4d07169ce473cf78ed7e21a` | Pending scan |
 
-<sub>* Windows: only <strong>Bkav Pro</strong> reports a generic heuristic flag (<code>W32.Malware.D9490386</code>); the other 66 vendors report clean. All binaries are currently unsigned — verify SHA-256 against <code>SHA256SUMS.txt</code> before running. Full self-verification commands in <a href="./SECURITY.md">SECURITY.md</a>.</sub>
+<sub>All binaries are currently unsigned — verify SHA-256 against <code>SHA256SUMS.txt</code> before running. Full self-verification commands in <a href="./SECURITY.md">SECURITY.md</a>.</sub>
 
 ---
 
