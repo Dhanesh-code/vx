@@ -154,7 +154,18 @@ Package manifests: [`scoop/vx.json`](./scoop/vx.json) · [`homebrew/vx.rb`](./ho
 
 **Compatibility:** Ships prebuilt binaries for **Windows x86_64**, **Linux x86_64**, and **macOS arm64** (no admin/root required). *Not yet built for Linux arm64 or macOS Intel.*
 
-**Beta &amp; License Status:** `vx v1.1.0` is free to use during the public beta period through **2027-04-01**. License checks are completely offline (no accounts, no telemetry, no outbound network). After the beta ends, info/utility commands (`--help`, `--version`, `about`, `license`, `ping`, `stop`, `install-path`, `policy`, `stat`) stay available; search commands require an offline license key via `vx license set <KEY>`.
+### Beta Duration &amp; Pricing
+
+- **Now – 2027-04-01 (Public Beta):** **Free** for personal and evaluation use. No account, no credit card, no telemetry, and no online license server — checks run offline via `vx license status`.
+- **After Beta Ends (starting 2027-04-01 — one-time license, no subscription):**
+
+| License | Price (After Beta) | Notes |
+| :--- | :--- | :--- |
+| **Personal** | **`$19` one-time** *(launch)* / `$29` standard | Solo dev, your own machines |
+| **Commercial** | **`$49` one-time** / seat | Work &amp; company use |
+
+- **Perpetual &amp; offline:** Every license includes 12 months of updates, and you keep the version you bought forever. Activate offline with `vx license set <KEY>`.
+- **After 2027-04-01 without a key:** Utility/info commands stay available (`--help`, `--version`, `about`, `license`, `ping`, `stop`, `install-path`, `policy`, `stat`); search and agent commands require a license key.
 
 <details>
 <summary><strong>Manual MCP Config, SHA-256 Verification &amp; Clean Uninstall</strong></summary>
