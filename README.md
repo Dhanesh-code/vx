@@ -73,8 +73,28 @@ Install & configure `vx` (read-only local code search CLI + MCP server):
      ctx . --symbols
        -> impact <sym> -r .   (or grep <pat> -r . --summary --rank)
        -> slice <file> <start>-<end>
+       -> diff --stat
        -> batch --dedupe "<cmd1>" "<cmd2>"
+
+6. Ask if I want the short `vx` preference rule added to my CLAUDE.md,
+   AGENTS.md, or .cursor/rules/vx.mdc (don't edit global rules unasked).
 ```
+
+<details>
+<summary><strong>Keep Agents Using <code>vx</code> (<code>CLAUDE.md</code> / <code>.cursor/rules/vx.mdc</code> / <code>AGENTS.md</code>)</strong></summary>
+
+Even after MCP is registered, agents sometimes fall back to built-in `grep`/`rg`/`cat` out of habit. Drop this snippet into `~/.claude/CLAUDE.md` (or `./CLAUDE.md`), `.cursor/rules/vx.mdc`, or `AGENTS.md`:
+
+```markdown
+## Code Search (vx)
+Prefer the `vx` MCP tool (or `vx` CLI) over built-in `grep`/`rg`/`find`/`Select-String`/full-file reads:
+- Orient: `ctx . --symbols`
+- Trace: `impact <sym> -r .` | `grep <pat> -r . --summary --rank` (add `--and`/`--not` to filter)
+- Read & diff: `slice <file> <start>-<end>` | `outline <file>` | `diff --stat`
+- Batch: `batch --dedupe "<c1>" "<c2>"`
+- Logs (shell pipe only): `<test cmd> 2>&1 | vx trim`
+```
+</details>
 
 <br>
 
