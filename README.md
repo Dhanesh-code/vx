@@ -309,6 +309,7 @@ Because `vx` ships compiled binaries rather than source code, don't just take ou
 
 <p align="center">
   <a href="https://registry.modelcontextprotocol.io/v0/servers?search=io.github.Dhanesh-code/vx">Official MCP Registry</a> ·
+  <a href="https://glama.ai/mcp/servers">Glama MCP Directory</a> ·
   <a href="./CHANGELOG.md">Changelog</a> ·
   <a href="./BENCHMARKS.md">Benchmarks</a> ·
   <a href="./SECURITY.md">Security</a> ·
