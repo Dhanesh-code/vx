@@ -107,6 +107,25 @@ Install & configure `vx` (read-only local code search CLI + MCP server):
 - **Silent-skip transparency:** Every search header reports exact `bin_skip`, `sz_skip`, and `ign_skip` counts so nothing disappears silently.
 - **Zero-guess recovery:** Truncated results include `# next:` hints pointing directly to narrower flags (`--summary --rank`, `-t`, `-g`, `--changed`) or `--all` / `-b N`.
 
+### See It in Action (Sample Output)
+
+```text
+$ vx grep handle_request -r . --summary --rank
+@v1 ok=1 mode=summary files=3 hits=9 tok_est=64 bin_skip=0 sz_skip=0 ign_skip=4
+src/router.rs       hits=5  def=1  # top match
+src/server.rs       hits=3  call=3
+tests/router_test.rs hits=1 test=1
+
+$ vx slice src/router.rs 12-16
+@v1 ok=1 file=src/router.rs lines=12-16/180 tr=0 tok_est=48 ms=5.8
+12| pub fn handle_request(req: &Request) -> Response {
+13|     let route = match_route(req.path());
+14|     dispatch(route, req)
+15| }
+```
+
+*(Illustrative output on a sample project — every line carries exact counts, token estimates, and skip totals so agents never burn context guessing.)*
+
 <br>
 
 ## Verified Benchmarks
@@ -133,8 +152,12 @@ Install & configure `vx` (read-only local code search CLI + MCP server):
 
 Package manifests: [`scoop/vx.json`](./scoop/vx.json) · [`homebrew/vx.rb`](./homebrew/vx.rb) · [All Releases &amp; `SHA256SUMS.txt`](https://github.com/Dhanesh-code/vx/releases/latest)
 
+**Compatibility:** Ships prebuilt binaries for **Windows x86_64**, **Linux x86_64**, and **macOS arm64** (no admin/root required). *Not yet built for Linux arm64 or macOS Intel.*
+
+**Beta &amp; License Status:** `vx v1.1.0` is free to use during the public beta period through **2027-04-01**. License checks are completely offline (no accounts, no telemetry, no outbound network). After the beta ends, info/utility commands (`--help`, `--version`, `about`, `license`, `ping`, `stop`, `install-path`, `policy`, `stat`) stay available; search commands require an offline license key via `vx license set <KEY>`.
+
 <details>
-<summary><strong>Manual MCP Config &amp; SHA-256 Verification</strong></summary>
+<summary><strong>Manual MCP Config, SHA-256 Verification &amp; Clean Uninstall</strong></summary>
 
 ```json
 {
@@ -147,15 +170,36 @@ Package manifests: [`scoop/vx.json`](./scoop/vx.json) · [`homebrew/vx.rb`](./ho
 }
 ```
 
-Windows:
+Windows (SHA-256):
 ```powershell
 Get-FileHash .\vx-windows-x86_64.zip -Algorithm SHA256
 ```
 
-macOS / Linux:
+macOS / Linux (SHA-256):
 ```sh
 shasum -a 256 -c SHA256SUMS.txt
 ```
+
+**Uninstall (Windows):**
+```powershell
+vx stop; vx install-path --remove
+Remove-Item -Recurse -Force "$env:LOCALAPPDATA\Programs\VortexVX"
+```
+
+**Uninstall (macOS / Linux):**
+```sh
+vx stop; vx install-path --remove
+rm -f ~/.local/bin/vx ~/.local/bin/vortex-agentd
+```
+</details>
+
+<details>
+<summary><strong>Troubleshooting &amp; FAQ</strong></summary>
+
+- **Windows SmartScreen or macOS Gatekeeper warning?** Current `v1.1.0` binaries are unsigned. Verify SHA-256 and check the VirusTotal links in [`SECURITY.md`](./SECURITY.md); on macOS you can clear the quarantine flag with `xattr -d com.apple.quarantine ~/.local/bin/vx ~/.local/bin/vortex-agentd`.
+- **`vx: command not found` right after installing?** Restart your terminal/MCP client, or run `install-path` using the full path (`%LOCALAPPDATA%\Programs\VortexVX\vx.exe` on Windows, `~/.local/bin/vx` on macOS/Linux).
+- **Results look stale or want a clean restart?** Run `vx refresh .` to update the active directory, `vx ping` to check health, or `vx stop` to stop the background process cleanly.
+- **MCP config already has other servers?** Merge just the `"vortex"` entry under `"mcpServers"` — don't overwrite existing entries.
 </details>
 
 <br>
@@ -229,5 +273,13 @@ Because `vx` ships compiled binaries rather than source code, don't just take ou
 <sub>* Windows: only <strong>Bkav Pro</strong> reports a generic heuristic flag (<code>W32.Malware.D9490386</code>); the other 66 vendors report clean. All binaries are currently unsigned — verify SHA-256 against <code>SHA256SUMS.txt</code> before running. Full self-verification commands in <a href="./SECURITY.md">SECURITY.md</a>.</sub>
 
 ---
+
+<p align="center">
+  <a href="https://registry.modelcontextprotocol.io/v0/servers?search=io.github.Dhanesh-code/vx">Official MCP Registry</a> ·
+  <a href="./CHANGELOG.md">Changelog</a> ·
+  <a href="./BENCHMARKS.md">Benchmarks</a> ·
+  <a href="./SECURITY.md">Security</a> ·
+  <a href="https://github.com/Dhanesh-code/vx/issues">Report Issue</a>
+</p>
 
 <sub>Binary releases only — no source code is published in this repository. Licensed under the [Proprietary Binary License](./LICENSE). © 2026 Dhanesh Singh. All Rights Reserved.</sub>
