@@ -299,11 +299,11 @@ Because `vx` ships compiled binaries rather than source code, don't just take ou
 
 | Platform | Archive | SHA-256 | VirusTotal |
 | :--- | :--- | :--- | :--- |
-| **Windows** (x86_64) | `vx-windows-x86_64.zip` | `20e1ff11e5ea56ef8d5d2b271f96eb4c017f95a16a8cf6a03405e04aa69b4f12` | [2 / 66](https://www.virustotal.com/gui/file/20e1ff11e5ea56ef8d5d2b271f96eb4c017f95a16a8cf6a03405e04aa69b4f12) * |
+| **Windows** (x86_64) | `vx-windows-x86_64.zip` | `20e1ff11e5ea56ef8d5d2b271f96eb4c017f95a16a8cf6a03405e04aa69b4f12` | [1 / 59](https://www.virustotal.com/gui/file/20e1ff11e5ea56ef8d5d2b271f96eb4c017f95a16a8cf6a03405e04aa69b4f12) * |
 | **Linux** (x86_64) | `vx-linux-x86_64.tar.gz` | `8e0940e45ddf12a0f78b80018ab295524e2274d955cea4ce1ec784fd435ab5b6` | [0 / 62](https://www.virustotal.com/gui/file/8e0940e45ddf12a0f78b80018ab295524e2274d955cea4ce1ec784fd435ab5b6) |
 | **macOS** (arm64) | `vx-macos-arm64.tar.gz` | `dc95585bdc37db29cb85fb1e14ee7fbc54bf977885136e35db12a7f041176edc` | [0 / 63](https://www.virustotal.com/gui/file/dc95585bdc37db29cb85fb1e14ee7fbc54bf977885136e35db12a7f041176edc) |
 
-<sub>* Windows: 2 flags on an unsigned binary; the other 64 vendors report clean. Verify SHA-256 against <code>SHA256SUMS.txt</code> before running. Full self-verification commands in <a href="./SECURITY.md">SECURITY.md</a>.</sub>
+<sub>* Windows: 1 isolated flag on an unsigned binary; the other 58 vendors report clean. Verify SHA-256 against <code>SHA256SUMS.txt</code> before running. Full self-verification commands in <a href="./SECURITY.md">SECURITY.md</a>.</sub>
 
 ---
 
