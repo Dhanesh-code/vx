@@ -1,6 +1,6 @@
-# `vx` Cross-Platform Benchmarks (`v1.1.0`)
+# `vx` Cross-Platform Benchmarks (`v1.3.0`)
 
-Apples-to-apples benchmarks for **`vx 1.1.0`** vs **`ripgrep` (`rg`)** across **Windows (local)**, **Linux (`ubuntu-latest`)**, and **macOS ARM64 (`macos-latest`)**.
+Apples-to-apples benchmarks for **`vx`** vs **`ripgrep` (`rg`)** and **`fd`** across **Windows (local)**, **Linux (`ubuntu-latest`)**, and **macOS ARM64 (`macos-latest`)**.
 
 - **Methodology:** Warm median of 5 runs (3 runs on 1 GB), exact hit-count and line-number parity verified. Both tools run with line numbers (`-n` on `rg`; always on in `vx`), identical `-m 200` caps where shown, and unbounded `-c` for full-scan throughput. Zero synthetic query-result caching.
 - **Cold #1 note:** On a fresh repository, `vx` builds its live local index on the first query; Linux drops OS page cache before both `vx` and `rg`.
@@ -145,7 +145,23 @@ Apples-to-apples benchmarks for **`vx 1.1.0`** vs **`ripgrep` (`rg`)** across **
 
 ---
 
-## 4. Security & Privacy Verification
+## 4. File Search vs `fd` & `rg --files` (`rust-lang/rust`, 64k+ files, Warm CLI)
+
+| Case | Linux `vx` ms | Linux `fd` ms | Linux `vx`/`fd` | macOS `vx` ms | macOS `fd` ms | macOS `vx`/`fd` |
+|---|---:|---:|---:|---:|---:|---:|
+| F1 Exact `borrowck_errors.rs` | `4.40` | `123.93` | **`28.2x`** | `4.99` | `63.75` | **`12.8x`** |
+| F2 Wildcard `*.rs` (`-n 50`) | **`3.35`** | `133.05` | **`39.7x`** | **`2.85`** | `62.75` | **`22.0x`** |
+| F3 Wildcard `*.toml` | **`3.14`** | `127.43` | **`40.6x`** | **`2.65`** | `62.32` | **`23.5x`** |
+| F4 Substring `borrowck` | `5.09` | `123.96` | **`24.4x`** | `4.83` | `58.79` | **`12.2x`** |
+| F5 `--sort size` | `6.93` | — | — | `5.12` | — | — |
+| F6 Cursor `@c:50` | **`2.76`** | — | — | **`2.93`** | — | — |
+| F7 Hidden (`--hidden`) | `4.80` | `124.12` | **`25.9x`** | `4.67` | `61.05` | **`13.1x`** |
+| F8 Briefing `ctx -b 400` | `6.55` | `133.13` | **`20.3x`** | `5.71` | `61.07` | **`10.7x`** |
+| F11 Format JSONL | **`2.97`** | — | — | **`2.84`** | — | — |
+
+---
+
+## 5. Security & Privacy Verification
 
 - **Hard deny-list:** `.env`, `.ssh/`, `id_rsa`, `client_secret.json`, and credential stores return exit code `77` with zero bytes leaked — including via symlink targets and even if a caller passes `--allow-sensitive`.
 - **Path traversal:** `../` segments are rejected with exit code `65`.
@@ -153,7 +169,7 @@ Apples-to-apples benchmarks for **`vx 1.1.0`** vs **`ripgrep` (`rg`)** across **
 
 ---
 
-## 5. Honest Caveats
+## 6. Honest Caveats
 
 1. **Windows CLI `S2` (`-F -m 200`):** CLI wall time is `5.52 ms` vs `rg 5.00 ms` (`0.91x`) due to Windows process launch + local IPC overhead; persistent **MCP mode** drops wall time to **`0.20 ms`** (`25.0x` faster than `rg` CLI).
 2. **Linux 2-vCPU `S7` (`1 GB`, `-n -m 200`):** `69.84 ms` vs `rg 64.78 ms` (`0.93x`) on that run while full-scan `-c` beats `rg` **`31.03 ms` vs `42.90 ms` (`1.38x`)**. On macOS ARM64 (`1.78x` / `2.50x`) and Windows local (`1.62x` / `3.48x`), `vx` leads on both.

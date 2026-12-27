@@ -11,7 +11,7 @@
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./assets/btn-dl-dark.svg">
       <source media="(prefers-color-scheme: light)" srcset="./assets/btn-dl-light.svg">
-      <img alt="Download v1.2.0" src="./assets/btn-dl-dark.svg" height="36">
+      <img alt="Download v1.3.0" src="./assets/btn-dl-dark.svg" height="36">
     </picture>
   </a>&nbsp;&nbsp;
   <a href="#one-click-ai-agent-setup">
@@ -227,7 +227,7 @@ rm -f ~/.local/bin/vx ~/.local/bin/vortex-agentd
 <details>
 <summary><strong>Troubleshooting &amp; FAQ</strong></summary>
 
-- **Windows SmartScreen or macOS Gatekeeper warning?** Current `v1.2.0` binaries are unsigned. Verify SHA-256 and check the VirusTotal links in [`SECURITY.md`](./SECURITY.md); on macOS you can clear the quarantine flag with `xattr -d com.apple.quarantine ~/.local/bin/vx ~/.local/bin/vortex-agentd`.
+- **Windows SmartScreen or macOS Gatekeeper warning?** Current `v1.3.0` binaries are unsigned. Verify SHA-256 and check the VirusTotal links in [`SECURITY.md`](./SECURITY.md); on macOS you can clear the quarantine flag with `xattr -d com.apple.quarantine ~/.local/bin/vx ~/.local/bin/vortex-agentd`.
 - **`vx: command not found` right after installing?** Restart your terminal/MCP client, or run `install-path` using the full path (`%LOCALAPPDATA%\Programs\VortexVX\vx.exe` on Windows, `~/.local/bin/vx` on macOS/Linux).
 - **Results look stale or want a clean restart?** Run `vx refresh .` to update the active directory, `vx ping` to check health, or `vx stop` to stop the background process cleanly.
 - **MCP config already has other servers?** Merge just the `"vortex"` entry under `"mcpServers"` — don't overwrite existing entries.
@@ -295,15 +295,15 @@ Because `vx` ships compiled binaries rather than source code, don't just take ou
 - **Path-traversal guard &amp; strict MCP annotations** — `../` segments are rejected, and `vx mcp` declares `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, `openWorldHint: false`.
 - **Clean exit codes** — `0` ok · `2` unreachable · `64` usage · `65` bad input · `69` missing/unindexed/not git · `75` timeout · `77` policy denied.
 
-### Checksums &amp; VirusTotal (`v1.2.0`)
+### Checksums &amp; VirusTotal (`v1.3.0`)
 
 | Platform | Archive | SHA-256 | VirusTotal |
 | :--- | :--- | :--- | :--- |
-| **Windows** (x86_64) | `vx-windows-x86_64.zip` | `c34fc7842de9705ea81ae4c1c5a05746c1427b19619d840621a08c6316e2e2d7` | [1 / 67](https://www.virustotal.com/gui/file/c34fc7842de9705ea81ae4c1c5a05746c1427b19619d840621a08c6316e2e2d7) * |
-| **Linux** (x86_64) | `vx-linux-x86_64.tar.gz` | `5ddcd90f048e670b4f05eae7fd19918ef4fb43d030a5d2852e6956c71b7137d7` | [0 / 61](https://www.virustotal.com/gui/file/5ddcd90f048e670b4f05eae7fd19918ef4fb43d030a5d2852e6956c71b7137d7) |
-| **macOS** (arm64) | `vx-macos-arm64.tar.gz` | `0d959f0e57711c4d90fcaccd2809ce0ab742a3a988a3031ce79d165f79899fc2` | [0 / 61](https://www.virustotal.com/gui/file/0d959f0e57711c4d90fcaccd2809ce0ab742a3a988a3031ce79d165f79899fc2) |
+| **Windows** (x86_64) | `vx-windows-x86_64.zip` | `20e1ff11e5ea56ef8d5d2b271f96eb4c017f95a16a8cf6a03405e04aa69b4f12` | [2 / 66](https://www.virustotal.com/gui/file/20e1ff11e5ea56ef8d5d2b271f96eb4c017f95a16a8cf6a03405e04aa69b4f12) * |
+| **Linux** (x86_64) | `vx-linux-x86_64.tar.gz` | `8e0940e45ddf12a0f78b80018ab295524e2274d955cea4ce1ec784fd435ab5b6` | [0 / 62](https://www.virustotal.com/gui/file/8e0940e45ddf12a0f78b80018ab295524e2274d955cea4ce1ec784fd435ab5b6) |
+| **macOS** (arm64) | `vx-macos-arm64.tar.gz` | `dc95585bdc37db29cb85fb1e14ee7fbc54bf977885136e35db12a7f041176edc` | [0 / 63](https://www.virustotal.com/gui/file/dc95585bdc37db29cb85fb1e14ee7fbc54bf977885136e35db12a7f041176edc) |
 
-<sub>* Windows: 1 isolated flag on an unsigned binary; the other 66 vendors report clean. Verify SHA-256 against <code>SHA256SUMS.txt</code> before running. Full self-verification commands in <a href="./SECURITY.md">SECURITY.md</a>.</sub>
+<sub>* Windows: 2 flags on an unsigned binary; the other 64 vendors report clean. Verify SHA-256 against <code>SHA256SUMS.txt</code> before running. Full self-verification commands in <a href="./SECURITY.md">SECURITY.md</a>.</sub>
 
 ---
 

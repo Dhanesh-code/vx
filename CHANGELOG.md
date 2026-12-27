@@ -2,6 +2,26 @@
 
 All notable changes to public `vx` releases are documented here.
 
+## [1.3.0] — 2026-12-27
+
+### Added
+- `vx diagnose`: read-only stdin failure investigator that extracts structured stack frames across Rust, Python, Node/Vitest/Jest, and Go, blocks sensitive paths, and returns the exact enclosing code blocks inside your token budget.
+- `vx slice <file>:<line> --block`: pull the enclosing function, struct, class, or block containing a line in one call (with Windows drive-letter safety and automatic context fallback).
+- `vx search -e/--ext` extension filter, `--` end-of-options separator, and multi-term AND, `!`/`-` exclusion, inline `ext:`, and linear-time `*`/`?` wildcard matching across Windows, Linux, and macOS.
+- Verified Linux and macOS file-search vs `fd` / `rg --files` tables in `BENCHMARKS.md`.
+
+### Improved
+- Faster native directory scanning and live incremental directory-cache updates on Linux and macOS (eliminating full-tree rebuilds after single-file edits), with balanced multi-core scheduling across skewed repositories.
+- Exact per-file cap reporting on `grep`: sets `tr=1` and prints an explicit note when `max_per_file` hides additional matches (no false positives when counts match the cap exactly).
+- Exact copy-pasteable `# next: slice <file> <start>-<end>` continuation hints on truncated `slice` output.
+- Helpful 1-line hint when a non-literal `grep` regex contains `\|` and returns zero hits.
+
+### Fixed
+- Upfront `exit 77` blocking for protected directories (e.g. `.ssh`) across `search`, `map`, `bloat`, `dupes`, `ctx`, `outline`, and directory `grep` on Windows, Linux, and macOS.
+- Symlink-resolved sensitive-file filtering in directory indexes across Linux and macOS.
+- `vx search --changed` now applies accurately across all output formats (`toon`, `tsv`, `paths`, `json`, `jsonl`) and reports post-filter hit counts.
+- Unknown flags on `vx search` now return `exit 64` with usage guidance instead of silently returning zero hits.
+
 ## [1.2.0] — 2026-12-27
 
 ### Added
