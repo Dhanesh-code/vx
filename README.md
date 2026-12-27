@@ -277,11 +277,11 @@ Because `vx` ships compiled binaries rather than source code, don't just take ou
 
 | Platform | Archive | SHA-256 | VirusTotal |
 | :--- | :--- | :--- | :--- |
-| **Windows** (x86_64) | `vx-windows-x86_64.zip` | `bf6b4a8d5705a6e46d491c7e87dc3ed32fdece5bb668481dd6ab4cd61d1f4d0f` | Pending scan |
-| **Linux** (x86_64) | `vx-linux-x86_64.tar.gz` | `46efb4fa570f70fa0bc50d050653a68904bb974698a17e921bccc5b92f8ca2c8` | Pending scan |
-| **macOS** (arm64) | `vx-macos-arm64.tar.gz` | `a0b0a1c43dfd13308bcfbf0cd2f9e8edbf854684d4d07169ce473cf78ed7e21a` | Pending scan |
+| **Windows** (x86_64) | `vx-windows-x86_64.zip` | `bf6b4a8d5705a6e46d491c7e87dc3ed32fdece5bb668481dd6ab4cd61d1f4d0f` | [1 / 68](https://www.virustotal.com/gui/file/bf6b4a8d5705a6e46d491c7e87dc3ed32fdece5bb668481dd6ab4cd61d1f4d0f) * |
+| **Linux** (x86_64) | `vx-linux-x86_64.tar.gz` | `46efb4fa570f70fa0bc50d050653a68904bb974698a17e921bccc5b92f8ca2c8` | [0 / 63](https://www.virustotal.com/gui/file/46efb4fa570f70fa0bc50d050653a68904bb974698a17e921bccc5b92f8ca2c8) |
+| **macOS** (arm64) | `vx-macos-arm64.tar.gz` | `a0b0a1c43dfd13308bcfbf0cd2f9e8edbf854684d4d07169ce473cf78ed7e21a` | [0 / 63](https://www.virustotal.com/gui/file/a0b0a1c43dfd13308bcfbf0cd2f9e8edbf854684d4d07169ce473cf78ed7e21a) |
 
-<sub>All binaries are currently unsigned — verify SHA-256 against <code>SHA256SUMS.txt</code> before running. Full self-verification commands in <a href="./SECURITY.md">SECURITY.md</a>.</sub>
+<sub>* Windows: only <strong>Bkav Pro</strong> reports a generic heuristic flag (<code>W32.Malware.F42FCCC9</code>); the other 67 vendors report clean. All binaries are currently unsigned — verify SHA-256 against <code>SHA256SUMS.txt</code> before running. Full self-verification commands in <a href="./SECURITY.md">SECURITY.md</a>.</sub>
 
 ---
 

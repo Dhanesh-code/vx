@@ -19,11 +19,11 @@ Every release archive ships with `SHA256SUMS.txt`. Updated VirusTotal scan links
 
 | Platform | Archive | SHA-256 | VirusTotal |
 | :--- | :--- | :--- | :--- |
-| Windows (x86_64) | `vx-windows-x86_64.zip` | `bf6b4a8d5705a6e46d491c7e87dc3ed32fdece5bb668481dd6ab4cd61d1f4d0f` | Pending scan |
-| Linux (x86_64) | `vx-linux-x86_64.tar.gz` | `46efb4fa570f70fa0bc50d050653a68904bb974698a17e921bccc5b92f8ca2c8` | Pending scan |
-| macOS (arm64) | `vx-macos-arm64.tar.gz` | `a0b0a1c43dfd13308bcfbf0cd2f9e8edbf854684d4d07169ce473cf78ed7e21a` | Pending scan |
+| Windows (x86_64) | `vx-windows-x86_64.zip` | `bf6b4a8d5705a6e46d491c7e87dc3ed32fdece5bb668481dd6ab4cd61d1f4d0f` | [1 / 68](https://www.virustotal.com/gui/file/bf6b4a8d5705a6e46d491c7e87dc3ed32fdece5bb668481dd6ab4cd61d1f4d0f) * |
+| Linux (x86_64) | `vx-linux-x86_64.tar.gz` | `46efb4fa570f70fa0bc50d050653a68904bb974698a17e921bccc5b92f8ca2c8` | [0 / 63](https://www.virustotal.com/gui/file/46efb4fa570f70fa0bc50d050653a68904bb974698a17e921bccc5b92f8ca2c8) |
+| macOS (arm64) | `vx-macos-arm64.tar.gz` | `a0b0a1c43dfd13308bcfbf0cd2f9e8edbf854684d4d07169ce473cf78ed7e21a` | [0 / 63](https://www.virustotal.com/gui/file/a0b0a1c43dfd13308bcfbf0cd2f9e8edbf854684d4d07169ce473cf78ed7e21a) |
 
-*Note: Fresh, unsigned, stripped native binaries on Windows occasionally trigger an isolated heuristic false positive on smaller AV engines (for example, Bkav Pro).*
+*\* On Windows, only **Bkav Pro** reports a generic heuristic flag (`W32.Malware.F42FCCC9`); the other 67 security vendors report clean. Fresh, unsigned, stripped native binaries commonly trigger isolated heuristic false positives on smaller AV engines.*
 
 ### 2. Verify Archive Checksums
 
