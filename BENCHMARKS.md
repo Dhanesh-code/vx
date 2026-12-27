@@ -9,7 +9,7 @@ Apples-to-apples benchmarks for **`vx 1.1.0`** vs **`ripgrep` (`rg`)** across **
 
 ## 1. Windows (Local Hardware)
 
-- **Environment:** Windows 11 x86_64 (local laptop, NVMe SSD), `rg 16.0.0`, `vx 1.1.0`.
+- **Environment:** Windows 11 x86_64, Intel Core i9-14900HX (24C/32T), 15.7 GB RAM, NVMe SSD, `rg 16.0.0`, `vx 1.1.0`.
 - **Single-file corpora:** `274.1 MB` and `1,096.4 MB` concatenations of `rust-lang/rust` `.rs` files (unindexed).
 
 ### 1a. Single-File Throughput (Unindexed)
