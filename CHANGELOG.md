@@ -2,6 +2,22 @@
 
 All notable changes to public `vx` releases are documented here.
 
+## [1.2.0] — 2026-12-27
+
+### Added
+- `vx diff`: read-only, token-budgeted git diff that skips lockfiles/generated noise and blocks sensitive files.
+- `vx trim`: stdin compressor for test and build logs that drops passing noise while keeping errors and tracebacks intact.
+- Boolean `vx grep --and <p2> --not <p3>` with exact candidate and drop counts.
+- Zero-hit diagnostic hints on `grep` when filters or case sensitivity explain empty results.
+- Exact `next_line` continuation hints on `outline` and `# next:` hints on compound `ctx --symbols` responses.
+
+### Fixed
+- Fair symbol budgeting in `ctx --symbols` so no single file starves the rest of a directory.
+- Exact function-boundary scoping inside `impact` definitions.
+- Safer `batch --dedupe` normalization for spaces and path separators.
+- Upfront `exit 77` blocking when targeting protected directories directly (e.g. `.ssh`) without a trailing slash.
+- UTF-8 BOM handling in `outline`, PowerShell block-comment handling in `--no-comments`, Python decorator handling in `--block`, and CRLF-friendly `-U` multiline matching.
+
 ## [1.1.1] — 2026-12-27
 
 ### Changed
