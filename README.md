@@ -7,58 +7,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Dhanesh-code/vx/releases/latest">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/btn-dl-dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/btn-dl-light.svg">
-      <img alt="Download v1.4.0" src="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/btn-dl-dark.svg" height="30">
-    </picture>
-  </a>&nbsp;&nbsp;
-  <a href="#one-click-ai-agent-setup">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/btn-setup-dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/btn-setup-light.svg">
-      <img alt="Agent Setup" src="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/btn-setup-dark.svg" height="30">
-    </picture>
-  </a>&nbsp;&nbsp;
-  <a href="#everything-vx-brings">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/btn-feat-dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/btn-feat-light.svg">
-      <img alt="Features" src="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/btn-feat-dark.svg" height="30">
-    </picture>
-  </a>&nbsp;&nbsp;
-  <a href="https://github.com/Dhanesh-code/vx/blob/main/BENCHMARKS.md">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/btn-bench-dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/btn-bench-light.svg">
-      <img alt="Benchmarks" src="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/btn-bench-dark.svg" height="30">
-    </picture>
-  </a>&nbsp;&nbsp;
-  <a href="#security--privacy">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/btn-sec-dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/btn-sec-light.svg">
-      <img alt="Security" src="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/btn-sec-dark.svg" height="30">
-    </picture>
-  </a>&nbsp;&nbsp;
-  <a href="https://mcpservers.org/servers/dhanesh-code/vx">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/btn-mcps-dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/btn-mcps-light.svg">
-      <img alt="Listed on mcpservers.org" src="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/btn-mcps-dark.svg" height="30">
-    </picture>
-  </a>
-</p>
-
-<p align="center">
-  <a href="https://mcprush.com/to/vx-mcp?ref=badge">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://mcprush.com/badge/vx-mcp/score.svg">
-      <source media="(prefers-color-scheme: light)" srcset="https://mcprush.com/badge/vx-mcp/score.svg?theme=light">
-      <img alt="vx MCP on mcprush" src="https://mcprush.com/badge/vx-mcp/score.svg" height="20">
-    </picture>
-  </a>
+  <a href="https://github.com/Dhanesh-code/vx/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/btn-dl-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/btn-dl-light.svg"><img alt="Download v1.4.0" src="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/btn-dl-dark.svg" height="30"></picture></a>&nbsp;&nbsp;<a href="#one-click-ai-agent-setup"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/btn-setup-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/btn-setup-light.svg"><img alt="Agent Setup" src="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/btn-setup-dark.svg" height="30"></picture></a>&nbsp;&nbsp;<a href="#everything-vx-brings"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/btn-feat-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/btn-feat-light.svg"><img alt="Features" src="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/btn-feat-dark.svg" height="30"></picture></a>&nbsp;&nbsp;<a href="https://github.com/Dhanesh-code/vx/blob/main/BENCHMARKS.md"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/btn-bench-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/btn-bench-light.svg"><img alt="Benchmarks" src="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/btn-bench-dark.svg" height="30"></picture></a>&nbsp;&nbsp;<a href="#security--privacy"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/btn-sec-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/btn-sec-light.svg"><img alt="Security" src="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/btn-sec-dark.svg" height="30"></picture></a>&nbsp;&nbsp;<a href="https://mcpservers.org/servers/dhanesh-code/vx"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/btn-mcps-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/btn-mcps-light.svg"><img alt="Listed on mcpservers.org" src="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/btn-mcps-dark.svg" height="30"></picture></a>
 </p>
 
 <br>
@@ -327,10 +276,15 @@ Because `vx` ships compiled binaries rather than source code, don't just take ou
 <p align="center">
   <a href="https://registry.modelcontextprotocol.io/v0/servers?search=io.github.Dhanesh-code/vx">Official MCP Registry</a> ·
   <a href="https://mcpservers.org/servers/dhanesh-code/vx">mcpservers.org</a> ·
+  <a href="https://mcprush.com/to/vx-mcp?ref=badge">MCPRush</a> ·
   <a href="https://github.com/Dhanesh-code/vx/blob/main/CHANGELOG.md">Changelog</a> ·
   <a href="https://github.com/Dhanesh-code/vx/blob/main/BENCHMARKS.md">Benchmarks</a> ·
   <a href="https://github.com/Dhanesh-code/vx/blob/main/SECURITY.md">Security</a> ·
   <a href="https://github.com/Dhanesh-code/vx/issues">Report Issue</a>
+</p>
+
+<p align="center">
+  <a href="https://mcprush.com/to/vx-mcp?ref=badge"><picture><source media="(prefers-color-scheme: dark)" srcset="https://mcprush.com/badge/vx-mcp/score.svg"><source media="(prefers-color-scheme: light)" srcset="https://mcprush.com/badge/vx-mcp/score.svg?theme=light"><img alt="vx MCP on mcprush" src="https://mcprush.com/badge/vx-mcp/score.svg" height="20"></picture></a>
 </p>
 
 <sub>Binary releases only — no source code is published in this repository. Licensed under the [Proprietary Binary License](./LICENSE). © 2026 Dhanesh Singh. All Rights Reserved.</sub>
