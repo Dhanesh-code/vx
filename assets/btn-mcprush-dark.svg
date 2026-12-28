@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="30" viewBox="0 0 128 30" fill="none">
+  <rect x="0.5" y="0.5" width="127" height="29" rx="4" fill="#161B22" stroke="#30363D"/>
+  <text x="53" y="19.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#E6EDF3">mcprush</text>
+  <line x1="92" y1="7" x2="92" y2="23" stroke="#30363D"/>
+  <text x="109.5" y="19.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#F26430">A</text>
+</svg>
