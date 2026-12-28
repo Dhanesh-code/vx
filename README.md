@@ -1,45 +1,52 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg">
-    <img alt="vx — local code search CLI and MCP server for AI coding agents" src="./assets/hero-dark.svg" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/hero-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/hero-light.svg">
+    <img alt="vx — local code search CLI and MCP server for AI coding agents" src="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/hero-dark.svg" width="100%">
   </picture>
 </p>
 
 <p align="center">
   <a href="https://github.com/Dhanesh-code/vx/releases/latest">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/btn-dl-dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="./assets/btn-dl-light.svg">
-      <img alt="Download v1.3.0" src="./assets/btn-dl-dark.svg" height="36">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/btn-dl-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/btn-dl-light.svg">
+      <img alt="Download v1.3.0" src="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/btn-dl-dark.svg" height="30">
     </picture>
   </a>&nbsp;&nbsp;
   <a href="#one-click-ai-agent-setup">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/btn-setup-dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="./assets/btn-setup-light.svg">
-      <img alt="Agent Setup" src="./assets/btn-setup-dark.svg" height="36">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/btn-setup-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/btn-setup-light.svg">
+      <img alt="Agent Setup" src="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/btn-setup-dark.svg" height="30">
     </picture>
   </a>&nbsp;&nbsp;
   <a href="#everything-vx-brings">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/btn-feat-dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="./assets/btn-feat-light.svg">
-      <img alt="Features" src="./assets/btn-feat-dark.svg" height="36">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/btn-feat-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/btn-feat-light.svg">
+      <img alt="Features" src="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/btn-feat-dark.svg" height="30">
     </picture>
   </a>&nbsp;&nbsp;
-  <a href="./BENCHMARKS.md">
+  <a href="https://github.com/Dhanesh-code/vx/blob/main/BENCHMARKS.md">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/btn-bench-dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="./assets/btn-bench-light.svg">
-      <img alt="Benchmarks" src="./assets/btn-bench-dark.svg" height="36">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/btn-bench-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/btn-bench-light.svg">
+      <img alt="Benchmarks" src="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/btn-bench-dark.svg" height="30">
     </picture>
   </a>&nbsp;&nbsp;
   <a href="#security--privacy">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/btn-sec-dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="./assets/btn-sec-light.svg">
-      <img alt="Security" src="./assets/btn-sec-dark.svg" height="36">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/btn-sec-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/btn-sec-light.svg">
+      <img alt="Security" src="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/btn-sec-dark.svg" height="30">
+    </picture>
+  </a>&nbsp;&nbsp;
+  <a href="https://mcpservers.org/servers/dhanesh-code/vx">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/btn-mcps-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/btn-mcps-light.svg">
+      <img alt="Listed on mcpservers.org" src="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/btn-mcps-dark.svg" height="30">
     </picture>
   </a>
 </p>
@@ -100,9 +107,9 @@ Prefer the `vx` MCP tool (or `vx` CLI) over built-in `grep`/`rg`/`find`/`Select-
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/workflow-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/workflow-light.svg">
-    <img alt="Recommended agent workflow" src="./assets/workflow-dark.svg" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/workflow-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/workflow-light.svg">
+    <img alt="Recommended agent workflow" src="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/workflow-dark.svg" width="100%">
   </picture>
 </p>
 
@@ -112,9 +119,9 @@ Prefer the `vx` MCP tool (or `vx` CLI) over built-in `grep`/`rg`/`find`/`Select-
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/features-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/features-light.svg">
-    <img alt="vx feature overview" src="./assets/features-dark.svg" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/features-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/features-light.svg">
+    <img alt="vx feature overview" src="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/features-dark.svg" width="100%">
   </picture>
 </p>
 
@@ -152,9 +159,9 @@ $ vx slice src/router.rs 12-16
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/bench-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/bench-light.svg">
-    <img alt="vx vs ripgrep benchmark comparison" src="./assets/bench-dark.svg" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/bench-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/bench-light.svg">
+    <img alt="vx vs ripgrep benchmark comparison" src="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/bench-dark.svg" width="100%">
   </picture>
 </p>
 
@@ -309,9 +316,10 @@ Because `vx` ships compiled binaries rather than source code, don't just take ou
 
 <p align="center">
   <a href="https://registry.modelcontextprotocol.io/v0/servers?search=io.github.Dhanesh-code/vx">Official MCP Registry</a> ·
-  <a href="./CHANGELOG.md">Changelog</a> ·
-  <a href="./BENCHMARKS.md">Benchmarks</a> ·
-  <a href="./SECURITY.md">Security</a> ·
+  <a href="https://mcpservers.org/servers/dhanesh-code/vx">mcpservers.org</a> ·
+  <a href="https://github.com/Dhanesh-code/vx/blob/main/CHANGELOG.md">Changelog</a> ·
+  <a href="https://github.com/Dhanesh-code/vx/blob/main/BENCHMARKS.md">Benchmarks</a> ·
+  <a href="https://github.com/Dhanesh-code/vx/blob/main/SECURITY.md">Security</a> ·
   <a href="https://github.com/Dhanesh-code/vx/issues">Report Issue</a>
 </p>
 

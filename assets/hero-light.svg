@@ -1,55 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="236" viewBox="0 0 880 236" fill="none">
-  <defs>
-    <pattern id="g" width="32" height="32" patternUnits="userSpaceOnUse">
-      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#E2E8F0" stroke-width="0.7"/>
-    </pattern>
-    <radialGradient id="glow" cx="78%" cy="22%" r="52%">
-      <stop offset="0%" stop-color="#0891B2" stop-opacity="0.09"/>
-      <stop offset="55%" stop-color="#2563EB" stop-opacity="0.04"/>
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#2563EB"/>
-      <stop offset="100%" stop-color="#0891B2"/>
-    </linearGradient>
-  </defs>
-  <rect width="880" height="236" rx="14" fill="#FFFFFF" stroke="#E2E8F0"/>
-  <rect width="880" height="236" rx="14" fill="url(#g)" opacity="0.65"/>
-  <rect width="880" height="236" rx="14" fill="url(#glow)"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="212" viewBox="0 0 880 212" fill="none">
+  <rect width="880" height="212" fill="#FFFFFF"/>
+  <line x1="0" y1="211.5" x2="880" y2="211.5" stroke="#E5E7EB"/>
 
-  <rect x="44" y="42" width="38" height="3" rx="1.5" fill="url(#accent)"/>
-  <text x="92" y="47" font-family="Consolas, Menlo, monospace" font-size="11" fill="#64748B" letter-spacing="1.6">LOCAL CODE SEARCH  ·  CLI &amp; MCP  ·  v1.3.0</text>
-  <text x="44" y="106" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="48" font-weight="700" fill="#0F172A" letter-spacing="-1.2">vx</text>
-  <text x="44" y="138" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="15.5" fill="#475569">Built for AI coding agents to find exact code</text>
-  <text x="44" y="158" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="15.5" fill="#475569">in fewer calls and fewer output tokens.</text>
+  <!-- Left typographic column -->
+  <text x="0" y="28" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#6B7280" letter-spacing="0.8">v1.3.0  ·  WINDOWS / LINUX / MACOS  ·  READ-ONLY</text>
+  <text x="0" y="88" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="60" font-weight="700" fill="#111827" letter-spacing="-2.4">vx</text>
+  <text x="76" y="84" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" fill="#D94E1F" font-weight="600">_</text>
+  <text x="0" y="122" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#4B5563">Local code search CLI and single-tool MCP server.</text>
+  <text x="0" y="144" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#4B5563">Exact code, fewer calls, smaller context windows.</text>
 
-  <g transform="translate(44, 180)">
-    <rect width="128" height="26" rx="13" fill="#F8FAFC" stroke="#CBD5E1"/>
-    <circle cx="14" cy="13" r="3" fill="#0891B2"/>
-    <text x="24" y="17" font-family="Consolas, Menlo, monospace" font-size="10.5" fill="#0F172A">0.20 ms MCP</text>
-  </g>
-  <g transform="translate(182, 180)">
-    <rect width="144" height="26" rx="13" fill="#F8FAFC" stroke="#CBD5E1"/>
-    <text x="14" y="17" font-family="Consolas, Menlo, monospace" font-size="10.5" fill="#0F172A">1.80 ms warm repo</text>
-  </g>
-  <g transform="translate(336, 180)">
-    <rect width="110" height="26" rx="13" fill="#F8FAFC" stroke="#CBD5E1"/>
-    <text x="16" y="17" font-family="Consolas, Menlo, monospace" font-size="10.5" fill="#334155">Read-only</text>
-  </g>
+  <line x1="0" y1="164" x2="412" y2="164" stroke="#E5E7EB"/>
+  <text x="0" y="187" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#111827">0.20 ms</text>
+  <text x="64" y="187" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#6B7280">mcp</text>
+  <text x="122" y="187" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#111827">1.80 ms</text>
+  <text x="186" y="187" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#6B7280">warm repo</text>
+  <text x="278" y="187" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#111827">~1 MB</text>
+  <text x="328" y="187" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#6B7280">binary</text>
 
-  <g transform="translate(492, 42)">
-    <rect width="348" height="156" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
-    <circle cx="16" cy="16" r="3" fill="#CBD5E1"/>
-    <circle cx="28" cy="16" r="3" fill="#CBD5E1"/>
-    <circle cx="40" cy="16" r="3" fill="#CBD5E1"/>
-    <text x="332" y="20" text-anchor="end" font-family="Consolas, Menlo, monospace" font-size="9.5" fill="#94A3B8">terminal</text>
-    <line x1="0" y1="30" x2="348" y2="30" stroke="#E2E8F0"/>
-
-    <text x="16" y="54" font-family="Consolas, Menlo, monospace" font-size="10.5" fill="#0891B2">$ vx impact AuthGuard -r .</text>
-    <text x="16" y="76" font-family="Consolas, Menlo, monospace" font-size="10" fill="#64748B">@v1 defs=1 callers=3 tr=0 ms=0.41</text>
-    <text x="16" y="96" font-family="Consolas, Menlo, monospace" font-size="10" fill="#475569"># defs (1)</text>
-    <text x="16" y="112" font-family="Consolas, Menlo, monospace" font-size="10" fill="#0F172A">src/auth.rs:42 | pub struct AuthGuard</text>
-    <text x="16" y="130" font-family="Consolas, Menlo, monospace" font-size="10" fill="#475569"># callers (3) + compact # def_slice</text>
-    <text x="16" y="146" font-family="Consolas, Menlo, monospace" font-size="10" fill="#2563EB">1 call · 353 tokens · 0 writes</text>
-  </g>
+  <!-- Right raw session output — no fake traffic lights, no glow -->
+  <rect x="468" y="18" width="412" height="168" rx="4" fill="#F6F8FA" stroke="#D0D7DE"/>
+  <text x="488" y="48" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#D94E1F" font-weight="600">$</text>
+  <text x="502" y="48" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#111827">vx slice src/config.rs::is_printing</text>
+  <text x="488" y="72" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#6B7280">@v1 ok=1 mode=block lines=137-139/140 tok_est=25 ms=0.19</text>
+  <text x="488" y="96" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#4B5563">&gt; 137: pub fn is_printing(&amp;self) -&gt; bool &#123;</text>
+  <text x="488" y="114" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#4B5563">  138:     self.command.is_none()</text>
+  <text x="488" y="132" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#4B5563">  139: &#125;</text>
+  <line x1="488" y1="149" x2="860" y2="149" stroke="#E5E7EB"/>
+  <text x="488" y="169" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#6B7280">0 writes · 0 network · secrets denied (exit 77)</text>
 </svg>

@@ -1,45 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="316" viewBox="0 0 880 316" fill="none">
-  <!-- Card 1: Search Engine -->
-  <g transform="translate(0, 0)">
-    <rect width="430" height="148" rx="12" fill="#0B0F17" stroke="#212A39"/>
-    <rect x="24" y="22" width="28" height="2.5" rx="1.25" fill="#22D3EE"/>
-    <text x="406" y="27" text-anchor="end" font-family="Consolas, Menlo, monospace" font-size="9.5" fill="#64748B">SEARCH</text>
-    <text x="24" y="54" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#F1F5F9">Fast Code &amp; File Search</text>
-    <text x="24" y="78" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="12.2" fill="#94A3B8">Regex, literal, smart-case, word, invert &amp; multiline (-U).</text>
-    <text x="24" y="98" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="12.2" fill="#94A3B8">Type/neg-globs, multi-root, .gz/.zip (-z), dry-run replace.</text>
-    <text x="24" y="124" font-family="Consolas, Menlo, monospace" font-size="10" fill="#22D3EE">-F · -i/-S · -w · -v · -t/-T · -g !neg · -A/-B/-C · -o --unique</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="248" viewBox="0 0 880 248" fill="none">
+  <rect width="880" height="248" fill="#0D1117"/>
+  <line x1="0" y1="0.5" x2="880" y2="0.5" stroke="#30363D"/>
+  <line x1="440" y1="0" x2="440" y2="248" stroke="#21262D"/>
+  <line x1="0" y1="124.5" x2="880" y2="124.5" stroke="#21262D"/>
+  <line x1="0" y1="247.5" x2="880" y2="247.5" stroke="#30363D"/>
+
+  <!-- Q1 -->
+  <g transform="translate(0, 24)">
+    <text x="0" y="16" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#E6EDF3">Search</text>
+    <text x="0" y="40" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#9EA7B3">Regex, literal, smart-case, word, invert, multiline (-U),</text>
+    <text x="0" y="58" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#9EA7B3">boolean --and/--not, globs, .gz/.zip (-z), dry-run replace.</text>
+    <text x="0" y="84" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#6E7681">grep · search -e ext · !neg · -t/-T · -A/-B/-C · --changed</text>
   </g>
 
-  <!-- Card 2: Code Navigation -->
-  <g transform="translate(450, 0)">
-    <rect width="430" height="148" rx="12" fill="#0B0F17" stroke="#212A39"/>
-    <rect x="24" y="22" width="28" height="2.5" rx="1.25" fill="#3B82F6"/>
-    <text x="406" y="27" text-anchor="end" font-family="Consolas, Menlo, monospace" font-size="9.5" fill="#64748B">NAVIGATION</text>
-    <text x="24" y="54" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#F1F5F9">Structural Code Intelligence</text>
-    <text x="24" y="78" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="12.2" fill="#94A3B8">1-call blast radius (defs, body slice, callers &amp; tests).</text>
-    <text x="24" y="98" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="12.2" fill="#94A3B8">Repo symbol maps, enclosing fn, git-dirty &amp; code-only filters.</text>
-    <text x="24" y="124" font-family="Consolas, Menlo, monospace" font-size="10" fill="#3B82F6">impact · refs · slice · outline · ctx --symbols · --changed</text>
+  <!-- Q2 -->
+  <g transform="translate(468, 24)">
+    <text x="0" y="16" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#E6EDF3">Navigation</text>
+    <text x="0" y="40" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#9EA7B3">Single-call blast radius: defs, body block, imports, callers,</text>
+    <text x="0" y="58" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#9EA7B3">and tests. Jump straight to file::symbol or file:start-end.</text>
+    <text x="0" y="84" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#6E7681">impact · refs · slice · outline · ctx --symbols · diff</text>
   </g>
 
-  <!-- Card 3: AI Agent & MCP -->
-  <g transform="translate(0, 168)">
-    <rect width="430" height="148" rx="12" fill="#0B0F17" stroke="#212A39"/>
-    <rect x="24" y="22" width="28" height="2.5" rx="1.25" fill="#3B82F6"/>
-    <text x="406" y="27" text-anchor="end" font-family="Consolas, Menlo, monospace" font-size="9.5" fill="#64748B">AGENT · MCP</text>
-    <text x="24" y="54" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#F1F5F9">Built for AI Context Budgets</text>
-    <text x="24" y="78" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="12.2" fill="#94A3B8">Up to 24 cmds in one batch --dedupe call. Repeat reads return</text>
-    <text x="24" y="98" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="12.2" fill="#94A3B8">=seen stubs in 0.01 ms. Auto-hints (# next:) on truncation.</text>
-    <text x="24" y="124" font-family="Consolas, Menlo, monospace" font-size="10" fill="#3B82F6">vx mcp · structuredContent · --summary --rank · --budget · --all</text>
+  <!-- Q3 -->
+  <g transform="translate(0, 148)">
+    <text x="0" y="16" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#E6EDF3">Agent &amp; MCP</text>
+    <text x="0" y="40" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#9EA7B3">One read-only stdio tool. Batch up to 24 commands with ;;</text>
+    <text x="0" y="58" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#9EA7B3">Repeat reads return =seen stubs. Explicit caps &amp; # next: hints.</text>
+    <text x="0" y="84" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#6E7681">vx mcp · batch --dedupe · trim · diagnose · -b N · --all</text>
   </g>
 
-  <!-- Card 4: Hygiene & Security -->
-  <g transform="translate(450, 168)">
-    <rect width="430" height="148" rx="12" fill="#0B0F17" stroke="#212A39"/>
-    <rect x="24" y="22" width="28" height="2.5" rx="1.25" fill="#22D3EE"/>
-    <text x="406" y="27" text-anchor="end" font-family="Consolas, Menlo, monospace" font-size="9.5" fill="#64748B">SAFETY · OPS</text>
-    <text x="24" y="54" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#F1F5F9">Repo Hygiene &amp; Hardened Sandbox</text>
-    <text x="24" y="78" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="12.2" fill="#94A3B8">Disk bloat, duplicate files, change marks &amp; wait triggers.</text>
-    <text x="24" y="98" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="12.2" fill="#94A3B8">Read-only, zero telemetry, hard secret &amp; symlink deny-list.</text>
-    <text x="24" y="124" font-family="Consolas, Menlo, monospace" font-size="10" fill="#22D3EE">map · bloat · dupes · since · wait · policy · SHA-256</text>
+  <!-- Q4 -->
+  <g transform="translate(468, 148)">
+    <text x="0" y="16" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#E6EDF3">Safety &amp; Ops</text>
+    <text x="0" y="40" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#9EA7B3">Strictly read-only, zero telemetry, zero outbound sockets.</text>
+    <text x="0" y="58" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#9EA7B3">Symlink-resolved deny-list blocks secrets with exit 77.</text>
+    <text x="0" y="84" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#6E7681">map · bloat · dupes · mark · since · wait · policy</text>
   </g>
 </svg>
