@@ -3,7 +3,7 @@
   <line x1="0" y1="211.5" x2="880" y2="211.5" stroke="#21262D"/>
 
   <!-- Left typographic column -->
-  <text x="0" y="28" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#6E7681" letter-spacing="0.8">v1.3.0  ·  WINDOWS / LINUX / MACOS  ·  READ-ONLY</text>
+  <text x="0" y="28" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#6E7681" letter-spacing="0.8">v1.4.0  ·  WINDOWS / LINUX / MACOS  ·  READ-ONLY</text>
   <text x="0" y="88" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="60" font-weight="700" fill="#E6EDF3" letter-spacing="-2.4">vx</text>
   <text x="76" y="84" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" fill="#F26430" font-weight="600">_</text>
   <text x="0" y="122" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#9EA7B3">Local code search CLI and single-tool MCP server.</text>

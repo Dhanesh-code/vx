@@ -11,7 +11,7 @@
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/btn-dl-dark.svg">
       <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/btn-dl-light.svg">
-      <img alt="Download v1.3.0" src="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/btn-dl-dark.svg" height="30">
+      <img alt="Download v1.4.0" src="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/btn-dl-dark.svg" height="30">
     </picture>
   </a>&nbsp;&nbsp;
   <a href="#one-click-ai-agent-setup">
@@ -234,7 +234,7 @@ rm -f ~/.local/bin/vx ~/.local/bin/vortex-agentd
 <details>
 <summary><strong>Troubleshooting &amp; FAQ</strong></summary>
 
-- **Windows SmartScreen or macOS Gatekeeper warning?** Current `v1.3.0` binaries are unsigned. Verify SHA-256 and check the VirusTotal links in [`SECURITY.md`](./SECURITY.md); on macOS you can clear the quarantine flag with `xattr -d com.apple.quarantine ~/.local/bin/vx ~/.local/bin/vortex-agentd`.
+- **Windows SmartScreen or macOS Gatekeeper warning?** Current `v1.4.0` binaries are unsigned. Verify SHA-256 and check the VirusTotal links in [`SECURITY.md`](./SECURITY.md); on macOS you can clear the quarantine flag with `xattr -d com.apple.quarantine ~/.local/bin/vx ~/.local/bin/vortex-agentd`.
 - **`vx: command not found` right after installing?** Restart your terminal/MCP client, or run `install-path` using the full path (`%LOCALAPPDATA%\Programs\VortexVX\vx.exe` on Windows, `~/.local/bin/vx` on macOS/Linux).
 - **Results look stale or want a clean restart?** Run `vx refresh .` to update the active directory, `vx ping` to check health, or `vx stop` to stop the background process cleanly.
 - **MCP config already has other servers?** Merge just the `"vortex"` entry under `"mcpServers"` — don't overwrite existing entries.
@@ -302,15 +302,15 @@ Because `vx` ships compiled binaries rather than source code, don't just take ou
 - **Path-traversal guard &amp; strict MCP annotations** — `../` segments are rejected, and `vx mcp` declares `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, `openWorldHint: false`.
 - **Clean exit codes** — `0` ok · `2` unreachable · `64` usage · `65` bad input · `69` missing/unindexed/not git · `75` timeout · `77` policy denied.
 
-### Checksums &amp; VirusTotal (`v1.3.0`)
+### Checksums &amp; VirusTotal (`v1.4.0`)
 
 | Platform | Archive | SHA-256 | VirusTotal |
 | :--- | :--- | :--- | :--- |
-| **Windows** (x86_64) | `vx-windows-x86_64.zip` | `20e1ff11e5ea56ef8d5d2b271f96eb4c017f95a16a8cf6a03405e04aa69b4f12` | [1 / 59](https://www.virustotal.com/gui/file/20e1ff11e5ea56ef8d5d2b271f96eb4c017f95a16a8cf6a03405e04aa69b4f12) * |
-| **Linux** (x86_64) | `vx-linux-x86_64.tar.gz` | `8e0940e45ddf12a0f78b80018ab295524e2274d955cea4ce1ec784fd435ab5b6` | [0 / 62](https://www.virustotal.com/gui/file/8e0940e45ddf12a0f78b80018ab295524e2274d955cea4ce1ec784fd435ab5b6) |
-| **macOS** (arm64) | `vx-macos-arm64.tar.gz` | `dc95585bdc37db29cb85fb1e14ee7fbc54bf977885136e35db12a7f041176edc` | [0 / 63](https://www.virustotal.com/gui/file/dc95585bdc37db29cb85fb1e14ee7fbc54bf977885136e35db12a7f041176edc) |
+| **Windows** (x86_64) | `vx-windows-x86_64.zip` | `0409b38fe0e0f58f7d866be9b0925395728b865d6598c937464c580a62e8092c` | [2 / 67](https://www.virustotal.com/gui/file/0409b38fe0e0f58f7d866be9b0925395728b865d6598c937464c580a62e8092c) * |
+| **Linux** (x86_64) | `vx-linux-x86_64.tar.gz` | `5e5b880d66f369633dcd64cb63e01c1538a886aae677a07ac7cac90aba419294` | [0 / 59](https://www.virustotal.com/gui/file/5e5b880d66f369633dcd64cb63e01c1538a886aae677a07ac7cac90aba419294) |
+| **macOS** (arm64) | `vx-macos-arm64.tar.gz` | `59290503b4b731db3bc7c6b5b8e2f88c1e344fdae22eed3683be8314f10c2dc3` | [0 / 61](https://www.virustotal.com/gui/file/59290503b4b731db3bc7c6b5b8e2f88c1e344fdae22eed3683be8314f10c2dc3) |
 
-<sub>* Windows: 1 isolated flag on an unsigned binary; the other 58 vendors report clean. Verify SHA-256 against <code>SHA256SUMS.txt</code> before running. Full self-verification commands in <a href="./SECURITY.md">SECURITY.md</a>.</sub>
+<sub>* Windows: 2 flags on an unsigned binary; the other 65 vendors report clean. Verify SHA-256 against <code>SHA256SUMS.txt</code> before running. Full self-verification commands in <a href="./SECURITY.md">SECURITY.md</a>.</sub>
 
 ---
 

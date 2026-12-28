@@ -1,20 +1,22 @@
-# Copyright (c) 2026 Dhanesh Singh. All Rights Reserved.
+# typed: false
+# frozen_string_literal: true
+
 class Vx < Formula
-  desc "Fast read-only local code search CLI and MCP server for AI coding agents"
+  desc "Fast, read-only local code search CLI and single-tool stdio MCP server for AI coding agents"
   homepage "https://github.com/Dhanesh-code/vx"
-  version "1.3.0"
+  version "1.4.0"
 
   on_macos do
-    on_arm do
-      url "https://github.com/Dhanesh-code/vx/releases/download/v1.3.0/vx-macos-arm64.tar.gz"
-      sha256 "dc95585bdc37db29cb85fb1e14ee7fbc54bf977885136e35db12a7f041176edc"
+    if Hardware::CPU.arm?
+      url "https://github.com/Dhanesh-code/vx/releases/download/v1.4.0/vx-macos-arm64.tar.gz"
+      sha256 "59290503b4b731db3bc7c6b5b8e2f88c1e344fdae22eed3683be8314f10c2dc3"
     end
   end
 
   on_linux do
-    on_intel do
-      url "https://github.com/Dhanesh-code/vx/releases/download/v1.3.0/vx-linux-x86_64.tar.gz"
-      sha256 "8e0940e45ddf12a0f78b80018ab295524e2274d955cea4ce1ec784fd435ab5b6"
+    if Hardware::CPU.intel?
+      url "https://github.com/Dhanesh-code/vx/releases/download/v1.4.0/vx-linux-x86_64.tar.gz"
+      sha256 "5e5b880d66f369633dcd64cb63e01c1538a886aae677a07ac7cac90aba419294"
     end
   end
 
@@ -24,6 +26,6 @@ class Vx < Formula
   end
 
   test do
-    assert_match "vx", shell_output("#{bin}/vx --version")
+    assert_match "1.4.0", shell_output("#{bin}/vx --version")
   end
 end

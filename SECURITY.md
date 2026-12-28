@@ -13,17 +13,17 @@
 
 ## Verify It Yourself (Don't Just Trust Us)
 
-### 1. VirusTotal &amp; Checksums (`v1.3.0`)
+### 1. VirusTotal &amp; Checksums (`v1.4.0`)
 
 Every release archive ships with `SHA256SUMS.txt`. Updated VirusTotal scan links are added as each release is scanned:
 
 | Platform | Archive | SHA-256 | VirusTotal |
 | :--- | :--- | :--- | :--- |
-| Windows (x86_64) | `vx-windows-x86_64.zip` | `20e1ff11e5ea56ef8d5d2b271f96eb4c017f95a16a8cf6a03405e04aa69b4f12` | [1 / 59](https://www.virustotal.com/gui/file/20e1ff11e5ea56ef8d5d2b271f96eb4c017f95a16a8cf6a03405e04aa69b4f12) * |
-| Linux (x86_64) | `vx-linux-x86_64.tar.gz` | `8e0940e45ddf12a0f78b80018ab295524e2274d955cea4ce1ec784fd435ab5b6` | [0 / 62](https://www.virustotal.com/gui/file/8e0940e45ddf12a0f78b80018ab295524e2274d955cea4ce1ec784fd435ab5b6) |
-| macOS (arm64) | `vx-macos-arm64.tar.gz` | `dc95585bdc37db29cb85fb1e14ee7fbc54bf977885136e35db12a7f041176edc` | [0 / 63](https://www.virustotal.com/gui/file/dc95585bdc37db29cb85fb1e14ee7fbc54bf977885136e35db12a7f041176edc) |
+| Windows (x86_64) | `vx-windows-x86_64.zip` | `0409b38fe0e0f58f7d866be9b0925395728b865d6598c937464c580a62e8092c` | [2 / 67](https://www.virustotal.com/gui/file/0409b38fe0e0f58f7d866be9b0925395728b865d6598c937464c580a62e8092c) * |
+| Linux (x86_64) | `vx-linux-x86_64.tar.gz` | `5e5b880d66f369633dcd64cb63e01c1538a886aae677a07ac7cac90aba419294` | [0 / 59](https://www.virustotal.com/gui/file/5e5b880d66f369633dcd64cb63e01c1538a886aae677a07ac7cac90aba419294) |
+| macOS (arm64) | `vx-macos-arm64.tar.gz` | `59290503b4b731db3bc7c6b5b8e2f88c1e344fdae22eed3683be8314f10c2dc3` | [0 / 61](https://www.virustotal.com/gui/file/59290503b4b731db3bc7c6b5b8e2f88c1e344fdae22eed3683be8314f10c2dc3) |
 
-*\* Windows: 1 isolated flag on an unsigned binary; the other 58 security vendors report clean.*
+*\* Windows: 2 flags on an unsigned binary; the other 65 security vendors report clean.*
 
 ### 2. Verify Archive Checksums
 
@@ -63,7 +63,7 @@ vx slice /path/to/temp/.env 1-10
 
 ### 5. OS Signing Notice
 
-Current `v1.3.0` binaries are unsigned (no commercial Windows Authenticode certificate or macOS Apple notarization yet), so Windows SmartScreen or macOS Gatekeeper may show an unknown-publisher prompt on first run. Always compare your downloaded file against `SHA256SUMS.txt` and the VirusTotal links above before running it.
+Current `v1.4.0` binaries are unsigned (no commercial Windows Authenticode certificate or macOS Apple notarization yet), so Windows SmartScreen or macOS Gatekeeper may show an unknown-publisher prompt on first run. Always compare your downloaded file against `SHA256SUMS.txt` and the VirusTotal links above before running it.
 
 ## Reporting a Vulnerability
 

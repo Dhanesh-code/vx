@@ -2,6 +2,19 @@
 
 All notable changes to public `vx` releases are documented here.
 
+## [1.4.0] — 2026-12-28
+
+### Added
+- `vx investigate` & `vx expand`: single-call task-aware retrieval returning a diversity-packed, token-budgeted evidence bundle with stable `e1..eN` IDs, provenance labels, explicit coverage gaps, and change-checked lazy expansion (`debug`, `implement`, `review`, `explain`, `refactor`, `test` modes).
+- `vx gc [--status|--dry-run]`: automatic background and on-demand local cache cleanup that sweeps orphan temp files, obsolete/corrupt entries, missing-root caches, TTL-expired entries, and enforces strict disk caps (`cache_ttl_days`, `max_cache_mb`, `max_cache_repos`, `max_vol_cache_mb`, `vol_ttl_days` in `agent-policy.ini`).
+- `vx slice <file>::<symbol>` (auto-block), `slice <file>:<start>-<end>`, `slice <file>:<start>..<end>`, and `slice <file>:<line>:<col>` with Windows drive-letter safety.
+- Unquoted `;;` separator for `vx batch --dedupe cmd1 ;; cmd2` (quoted form remains supported).
+
+### Improved
+- Concurrent MCP tool execution and parallel `vx batch` fan-out with deterministic output order and dedupe across Windows, Linux, and macOS.
+- Full cross-client MCP compatibility: fixed OpenCode/Claude Code output handling, added protocol version negotiation, quiet notification handling, graceful empty `resources/list` and `prompts/list`, and JSON-RPC array batch support.
+- Single-file `vx grep` now defaults to `max_per_file=50` (repo-wide stays `8`).
+
 ## [1.3.0] — 2026-12-27
 
 ### Added
