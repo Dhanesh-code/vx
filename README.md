@@ -51,6 +51,16 @@
   </a>
 </p>
 
+<p align="center">
+  <a href="https://mcprush.com/to/vx-mcp?ref=badge">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://mcprush.com/badge/vx-mcp/score.svg">
+      <source media="(prefers-color-scheme: light)" srcset="https://mcprush.com/badge/vx-mcp/score.svg?theme=light">
+      <img alt="vx MCP on mcprush" src="https://mcprush.com/badge/vx-mcp/score.svg" height="20">
+    </picture>
+  </a>
+</p>
+
 <br>
 
 ## One-Click AI Agent Setup
