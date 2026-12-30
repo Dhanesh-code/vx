@@ -14,7 +14,7 @@ body:
     attributes:
       label: vx version
       description: Output of `vx --version`
-      placeholder: "vx 1.4.0"
+      placeholder: "vx 1.5.0"
     validations:
       required: true
 

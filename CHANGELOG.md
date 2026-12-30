@@ -2,6 +2,25 @@
 
 All notable changes to public `vx` releases are documented here.
 
+## [1.5.0] — 2026-12-30
+
+### Added
+- **Smarter `vx investigate`:** Cross-file call, import, test, and git co-change discovery with rare/exact identifier boosting, data-JSON filtering (unless the task mentions `json`), low-signal partial-match pruning with transparent `# gaps:` reporting, and spare-budget parallel auto-expansion of top evidence blocks so one call often answers the question without a follow-up `expand`.
+- **Lossless grouped output & overflow index:** `vx grep --group` (auto-enabled inside `batch`) emits clean `## <path>` headings for multi-hit files, adaptive per-file caps (`50`/`20`/`12`/`8`), and range-folded `# more_lines=` overflow indexes instead of blindly dropping line numbers.
+- **Shared water-filling `batch` budgets:** `vx batch --dedupe [-b TOK|--all]` balances token budgets fairly across parallel sub-commands (default `3,200` tok) and deduplicates `grep`/`refs` hits against `slice` ranges bidirectionally.
+- **Expanded cross-platform benchmarks:** `BENCHMARKS.md` now includes standard `torvalds/linux` and `rust-lang/rust` comparisons covering the full `vx` command surface (`search`, `grep`, `investigate`, `expand`, `impact`, `refs`, `outline`, `slice`, `batch`, `ctx`, `map`, `bloat`, `dupes`, `diff`, `trim`, `diagnose`, `gc`, and persistent MCP).
+
+### Improved
+- Per-subcommand flag parsing and fault isolation in `vx batch`: `grep --and/--not`, `ctx --symbols`, `diff -r`, and `impact` all work inside parallel batches, and a single bad flag never aborts sibling commands.
+- Consistent `-r` / `--root` support and unknown-flag rejection across `ctx`, `map`, `bloat`, `dupes`, and `outline`; `ctx` now supports `--all`; `diff` accepts a positional repo directory and honors `-b TOK` on `--stat`.
+- Clearer `bad_regex` hints distinguishing unbalanced `(`/`[` from lookarounds (still strictly failing with exit `65`), `stat` usage hint when called with no args, and updated `SKILL.md` / MCP schema wording (`search` filename-only, `slice [-b TOK]`, `diff [-r dir]`).
+- Faster incremental cross-file analysis and code-first `ctx --symbols` / `outline` ordering (skipping lockfiles, licenses, changelogs, manpages, and completion scripts).
+
+### Fixed
+- `vx grep --and` now preserves full relative paths (e.g. `src/exec/mod.rs:26|`) instead of bare filenames (`mod.rs:26|`).
+- `vx investigate` checks `code=77` strictly on `@v1 err=` headers so source files mentioning literal `code=77` never false-positive as policy denials.
+- `vx expand` preserves exact hit line markers and accepts optional `-r <dir>`; `vx batch` preserves quoted arguments inside `;;` sub-commands.
+
 ## [1.4.0] — 2026-12-28
 
 ### Added

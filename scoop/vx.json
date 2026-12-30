@@ -1,12 +1,12 @@
 {
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "Fast, read-only local code search CLI and single-tool stdio MCP server for AI coding agents.",
   "homepage": "https://github.com/Dhanesh-code/vx",
   "license": "Proprietary",
   "architecture": {
     "64bit": {
-      "url": "https://github.com/Dhanesh-code/vx/releases/download/v1.4.0/vx-windows-x86_64.zip",
-      "hash": "0409b38fe0e0f58f7d866be9b0925395728b865d6598c937464c580a62e8092c"
+      "url": "https://github.com/Dhanesh-code/vx/releases/download/v1.5.0/vx-windows-x86_64.zip",
+      "hash": "d89fb981228f0a55ff895064bd9a6f918e12505d9f4bbcf4c10e67c4f9b4fcc4"
     }
   },
   "bin": "vx.exe",
