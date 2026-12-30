@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Setup help & questions (Discussions)
+    url: https://github.com/Dhanesh-code/vx/discussions
+    about: Ask about installation, MCP client configuration, usage tips, or benchmarks.
+  - name: Security vulnerability (Private advisory)
+    url: https://github.com/Dhanesh-code/vx/security/advisories/new
+    about: Report deny-list bypasses, path-escape bugs, or security issues privately (see SECURITY.md).

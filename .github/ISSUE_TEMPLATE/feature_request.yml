@@ -1,0 +1,26 @@
+name: Feature / client request
+description: Suggest an improvement, CLI option, installer, or MCP client setup guide
+title: "[feat]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or friction
+      description: What workflow is awkward, slow, or missing today?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: Describe the CLI behavior, flag, output, or MCP client setup you would like.
+    validations:
+      required: true
+
+  - type: input
+    id: env
+    attributes:
+      label: OS / MCP client (optional)
+      placeholder: "e.g. macOS arm64, Cursor"
