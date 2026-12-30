@@ -14,7 +14,7 @@
 
 ## One-Click AI Agent Setup
 
-Copy and paste into **Claude Code, Cursor, Codex, Antigravity, Windsurf, or Cline**:
+Copy and paste into **Claude Code, Cursor, Codex, Antigravity, Windsurf, Cline, or OpenCode**:
 
 ```text
 Install & configure `vx` (read-only local code search CLI + MCP server):
@@ -36,11 +36,14 @@ Install & configure `vx` (read-only local code search CLI + MCP server):
 4. Smoke-test with `ctx . --symbols` or `ping`, then remind me to reload.
 
 5. Prefer this workflow when searching code:
+     investigate "<task>" -r .   (1-call fused evidence + auto-expanded top blocks)
+     -> expand <eN> [-r .]       (if another block is needed)
+     Or targeted:
      ctx . --symbols
-       -> impact <sym> -r .   (or grep <pat> -r . --summary --rank)
-       -> slice <file> <start>-<end>
-       -> diff --stat
-       -> batch --dedupe "<cmd1>" "<cmd2>"
+       -> impact <sym> -r .      (or grep <pat> -r . --summary --rank --group)
+       -> slice <file>::<symbol> (or slice <file>:<start>-<end> [-b TOK])
+       -> diff --stat -r .
+       -> batch --dedupe cmd1 ;; cmd2
 
 6. Ask if I want the short `vx` preference rule added to my CLAUDE.md,
    AGENTS.md, or .cursor/rules/vx.mdc (don't edit global rules unasked).
@@ -54,11 +57,12 @@ Even after MCP is registered, agents sometimes fall back to built-in `grep`/`rg`
 ```markdown
 ## Code Search (vx)
 Prefer the `vx` MCP tool (or `vx` CLI) over built-in `grep`/`rg`/`find`/`Select-String`/full-file reads:
+- Explore: `investigate "<task>" -r . [--mode debug|implement|review|explain|refactor|test] [-b TOK]` | `expand <eN> [-r .]`
 - Orient: `ctx . --symbols`
-- Trace: `impact <sym> -r .` | `grep <pat> -r . --summary --rank` (add `--and`/`--not` to filter)
-- Read & diff: `slice <file> <start>-<end>` | `outline <file>` | `diff --stat`
-- Batch: `batch --dedupe "<c1>" "<c2>"`
-- Logs (shell pipe only): `<test cmd> 2>&1 | vx trim`
+- Trace: `impact <sym> -r .` | `grep <pat> -r . --summary --rank` (add `--and`/`--not`, `--group`)
+- Read & diff: `slice <file>::<symbol>` | `slice <file>:<start>-<end> [-b TOK]` | `outline <file>` | `diff --stat -r .`
+- Batch: `batch --dedupe cmd1 ;; cmd2` (parallel, shared water-fill budget, isolates slot errors)
+- Logs (shell pipe only): `<test cmd> 2>&1 | vx trim` | `vx diagnose -r .`
 ```
 </details>
 
@@ -88,7 +92,7 @@ Prefer the `vx` MCP tool (or `vx` CLI) over built-in `grep`/`rg`/`find`/`Select-
 
 ### Token &amp; Call Efficiency (Measured)
 - **Faster repeat lookups:** Sub-millisecond to low-millisecond warm searches across `torvalds/linux` and `rust-lang/rust`.
-- **Smaller output (context-matched):** In `LocBench`-style A/B runs vs raw `rg`, `vx` saved **`51.0%`** output tokens on symbol localization (`batch --dedupe`), **`92.7%`** on ranked summaries (`--summary --rank`), and **`99.97%`** on cold orientation + search (`625` vs `2,148,264` raw tokens).
+- **Smaller output (context-matched):** In `LocBench`-style A/B runs vs raw `rg` (`v1.5.0` Linux CI), `vx` saved **`51.0%`** output tokens on symbol localization (`batch --dedupe`), **`92.2%`** on ranked summaries (`--summary --rank`), **`99.97%`** on cold orientation + search (`621` vs `2,150,411` raw tokens), and **`99.7%`** on a 5,000-line test log (`vx trim`: `92` vs `35,990` tokens, keeping `3/3` errors).
 - **Session repeat-read dedupe:** Re-reading an unchanged `slice`/`outline` inside one MCP session returns a tiny `=seen` stub (`0.01 ms`) instead of re-sending the file; pass `--fresh` to bypass.
 - **Silent-skip transparency:** Every search header reports exact `bin_skip`, `sz_skip`, and `ign_skip` counts so nothing disappears silently.
 - **Zero-guess recovery:** Truncated results include `# next:` hints pointing directly to narrower flags (`--summary --rank`, `-t`, `-g`, `--changed`) or `--all` / `-b N`.
@@ -124,7 +128,7 @@ $ vx slice src/router.rs 12-16
   </picture>
 </p>
 
-> Full **Windows local**, **Linux CI**, and **macOS ARM64 CI** tables (cold index, `S1–S7` single-file, `1 GB` scan, token A/B, and **honest caveats**): see **[BENCHMARKS.md](./BENCHMARKS.md)**.
+> Full **Windows**, **Linux CI**, and **macOS ARM64 CI** tables (`torvalds/linux`, `rust-lang/rust`, `ugrep`, `fd`, `1 GB` scan, persistent MCP stdio, full feature suite `A1–A17`, and **honest caveats**): see **[BENCHMARKS.md](./BENCHMARKS.md)**.
 
 <br>
 
@@ -132,9 +136,9 @@ $ vx slice src/router.rs 12-16
 
 | Platform | Command | Archive Size |
 | :--- | :--- | ---: |
-| **Windows** (x86_64, no admin) | `irm https://raw.githubusercontent.com/Dhanesh-code/vx/main/install.ps1 \| iex` | `958 KB` |
-| **Linux** (x86_64) | `curl -fsSL https://raw.githubusercontent.com/Dhanesh-code/vx/main/install.sh \| sh` | `778 KB` |
-| **macOS** (arm64) | `curl -fsSL https://raw.githubusercontent.com/Dhanesh-code/vx/main/install.sh \| sh` | `674 KB` |
+| **Windows** (x86_64, no admin) | `irm https://raw.githubusercontent.com/Dhanesh-code/vx/main/install.ps1 \| iex` | `1.26 MB` |
+| **Linux** (x86_64) | `curl -fsSL https://raw.githubusercontent.com/Dhanesh-code/vx/main/install.sh \| sh` | `1.10 MB` |
+| **macOS** (arm64) | `curl -fsSL https://raw.githubusercontent.com/Dhanesh-code/vx/main/install.sh \| sh` | `974 KB` |
 
 Package manifests: [`scoop/vx.json`](./scoop/vx.json) · [`homebrew/vx.rb`](./homebrew/vx.rb) · [All Releases &amp; `SHA256SUMS.txt`](https://github.com/Dhanesh-code/vx/releases/latest)
 
@@ -208,16 +212,19 @@ rm -f ~/.local/bin/vx ~/.local/bin/vortex-agentd
 
 | Command | What It Does |
 | :--- | :--- |
-| `vx ctx [DIR] [--symbols] [-b TOK]` | One-shot repo map, extension histogram &amp; optional top symbols |
+| `vx investigate '<task>' [-r DIR] [--mode ...] [-b TOK]` | 1-call fused evidence bundle (`e1..eN`), rare-ident boost, noise pruning &amp; auto-expanded top blocks |
+| `vx expand <eN> [-r DIR] [-b TOK]` | Expand an evidence ID into its full enclosing block (stale-checked) |
+| `vx ctx [DIR] [-r DIR] [--symbols] [--all] [-b TOK]` | One-shot code-first repo map, extension histogram &amp; optional top symbols |
 | `vx impact <sym> [-r DIR] [-t TYPE] [-b TOK]` | Single-call blast radius: definitions, compact body slice, imports, callers &amp; tests |
 | `vx refs <sym> [DIR] [-t TYPE] [--changed]` | Grouped definitions, imports, callers (with enclosing fn) &amp; tests |
-| `vx slice <file> <start>-<end> [--fresh]` | Read-only line-numbered range reader (with session `=seen` dedupe in MCP) |
-| `vx outline <file\|DIR> [--fresh]` | Multi-language symbol/declaration skeleton |
-| `vx grep <pat> [FILE\|DIR\|-] [flags]` | Fast regex/literal search across directories, single files, multi-roots, or stdin (`--and` / `--not` boolean filters) |
-| `vx diff [BASE] [--staged] [--stat] [--all]` | Read-only, noise-stripped, token-budgeted git diff |
+| `vx slice <file[:line\|:start-end\|::symbol]> [-r DIR] [--block] [-b TOK] [--fresh]` | Read-only line-numbered range/block reader (default `~1,200 tok`; `=seen` dedupe in MCP) |
+| `vx outline <file\|DIR> [-r DIR] [--fresh]` | Code-first multi-language symbol/declaration skeleton |
+| `vx grep <pat> [FILE\|DIR\|-] [flags]` | Regex/literal search across dirs, single files, multi-roots, or stdin (`--and`/`--not`, `--group`, adaptive `50/20/12/8` caps + `# more_lines=`) |
+| `vx diff [BASE] [-r DIR] [--staged] [--stat] [--all] [-b TOK]` | Read-only, noise-stripped, token-budgeted git diff (also accepts positional repo dir) |
 | `vx trim [-b TOK] [--ctx N] [--all]` | Stdin test/build log compressor that keeps errors and tracebacks intact |
-| `vx batch [--dedupe] '<c1>' '<c2>' ...` | Run up to 24 commands in one call, dropping duplicate `path:ln` rows |
-| `vx search <q> [--root DIR] [--changed]` | Ranked/paginated file discovery (`--sort`, `--cursor @c:N`, `--fmt toon\|tsv\|paths\|json\|jsonl`) |
+| `vx diagnose [-r DIR] [-b TOK] [--all]` | Stdin failure trace → enclosing code blocks (sensitive paths blocked) |
+| `vx batch [--dedupe] [-b TOK\|--all] cmd1 ;; cmd2 ...` | Parallel fan-out (up to 24 cmds), fault isolation, bidirectional `slice` dedupe &amp; shared `3,200`-tok water-fill budget |
+| `vx search <q> [-e ext] [--root DIR] [--changed]` | Filename-only ranked/paginated file discovery (AND/`!neg`/`ext:`/`*`/`?`, `--sort`, `--cursor @c:N`, `--fmt toon\|tsv\|paths\|json\|jsonl`) |
 
 </details>
 
@@ -226,7 +233,7 @@ rm -f ~/.local/bin/vx ~/.local/bin/vortex-agentd
 
 - **Matching:** `-F` (literal), `-i` (ignore case), `-S` (smart case), `-s` (case sensitive), `-w` (whole word), `-v` (invert), `-U` (multiline), `--multiline-dotall`, `--regexp P`, `-f FILE` (pattern file)
 - **Scope &amp; Filtering:** `-r <DIR|FILE>`, `--roots D1,D2`, `-t TYPE`, `-T TYPE`, `--ext rs,toml`, `-g PAT` (including `!neg`), `--changed` (git-dirty files only), `--no-comments`, `--profile code|all`, `-u/-uu/-uuu`, `--max-filesize SZ`, `-z` (`.gz`/`.zip`)
-- **Output Shaping:** `--summary`, `--rank`, `--block`/`--fn` (enclosing function), `-l` (files only), `--files-without-match`, `-c` (count lines), `--count-matches`, `-o` (only matching), `--unique`, `-A N` / `-B N` / `-C N` (context up to 50 lines), `--col`, `--trim`, `--sort path`, `--replace TMPL` (dry-run preview), `--fmt jsonl`, `--stats`, `-m N`, `-b TOK` / `--budget TOK`, `--all` (unclipped budget)
+- **Output Shaping:** `--summary`, `--rank`, `--group` (lossless `## <path>` headings), `--block`/`--fn` (enclosing function), `-l` (files only), `--files-without-match`, `-c` (count lines), `--count-matches`, `-o` (only matching), `--unique`, `-A N` / `-B N` / `-C N` (context up to 50 lines), `--col`, `--trim`, `--sort path`, `--replace TMPL` (dry-run preview), `--fmt jsonl`, `--stats`, `-m N`, `-b TOK` / `--budget TOK`, `--all` (unclipped budget)
 
 </details>
 
@@ -235,12 +242,13 @@ rm -f ~/.local/bin/vx ~/.local/bin/vortex-agentd
 
 | Command | What It Does |
 | :--- | :--- |
-| `vx map [DIR] [--depth N] [--top N]` | Directory structure overview |
-| `vx bloat [DIR] [--top N]` | Largest files and folders |
-| `vx dupes [DIR] [--min-size B] [--max-files N]` | Duplicate file detection |
+| `vx map [DIR] [-r DIR] [--depth N] [--top N]` | Directory structure overview |
+| `vx bloat [DIR] [-r DIR] [--top N]` | Largest files and folders |
+| `vx dupes [DIR] [-r DIR] [--min-size B] [--max-files N]` | Duplicate file detection |
+| `vx gc [--status\|--dry-run]` | Inspect or clean stale, dead-root, TTL-expired &amp; over-cap cache files |
 | `vx mark` / `vx since <mark\|10m\|1h>` | Track filesystem changes since a mark or duration |
 | `vx wait <path\|glob> [--timeout MS]` | Wait until a matching file event appears |
-| `vx stat <path...>` | Compact file metadata check |
+| `vx stat <path...>` | Compact file metadata check (no args prints usage; use `vx ping` for daemon stats) |
 | `vx refresh [DIR]` | Force live index refresh |
 | `vx policy [--reload]` | Inspect or reload local allow-root / deny policy |
 | `vx install-path [--status\|--remove]` | Add/check/remove `vx` in user `PATH` (no admin) |
