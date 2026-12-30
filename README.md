@@ -12,6 +12,23 @@
 
 <br>
 
+## Why Use `vx`?
+
+Coding agents rarely struggle to *find* text — they waste turns and context windows running raw `rg`, `find`, and `cat` loops over the same repository just to locate one function, check its callers, and read a noisy test log.
+
+`vx` replaces that loop with **one read-only local MCP tool** (and fast CLI) built around a persistent per-repo index and explicit token budgets:
+
+| | Without `vx` (raw shell / `rg` / `cat`) | With `vx` |
+| :--- | :--- | :--- |
+| **Explore a bug or feature** | 5–8 tool calls (`find`, `rg`, full `cat`) | **1 call:** `vx investigate` returns ranked hits, callers & auto-expanded top blocks |
+| **Read one function** | Whole file dumped into context | `vx slice file::symbol` pulls only the enclosing block (**`91–94%`** fewer tokens) |
+| **Noisy build / test log** | `35,990` tokens of passing tests | `vx trim` cuts a 5k-line log to **`92` tokens** keeping **`3/3`** errors |
+| **Repeat lookups** | Re-walks disk every turn (`380–940 ms`) | Warm MCP stdio: **`0.16–0.59 ms`** · `=seen` stubs skip unchanged re-reads |
+| **Tool surface** | 20–30 overlapping MCP tools | **1 tool** (`vx`) — less model confusion, fewer wasted tokens |
+| **Safety** | Unrestricted shell / file reads | Read-only, offline, zero telemetry, `.env`/`.ssh/` hard-blocked (`exit 77`) |
+
+<br>
+
 ## One-Click AI Agent Setup
 
 Copy and paste into **Claude Code, Cursor, Codex, Antigravity, Windsurf, Cline, or OpenCode**:
@@ -202,6 +219,27 @@ rm -f ~/.local/bin/vx ~/.local/bin/vortex-agentd
 - **Results look stale or want a clean restart?** Run `vx refresh .` to update the active directory, `vx ping` to check health, or `vx stop` to stop the background process cleanly.
 - **MCP config already has other servers?** Merge just the `"vortex"` entry under `"mcpServers"` — don't overwrite existing entries.
 </details>
+
+<br>
+
+## Capabilities, Default Caps &amp; Limitations
+
+`vx` applies sensible defaults so an agent never accidentally floods its context window with 50,000 lines. Nothing is dropped silently — truncated results carry `tr=1`, `# more_lines=`, `# gaps:`, or `# next:` hints telling you how to widen or narrow the query.
+
+| Area | Default Cap / Behavior | Override / Workaround |
+| :--- | :--- | :--- |
+| **Single-file size (`grep`)** | **`4 MB`** (`--profile code`) · **`32 MB`** (`--profile all`) | Pass `--max-filesize 512M` or `2G` (benchmarked up to `1 GB` unindexed) |
+| **Matches per file (`grep`)** | Adaptive: **`50`** (1 file), **`20`** (2–3), **`12`** (4–10), **`8`** (>10 files) | Overflow lines fold into `# more_lines=`; pass `-m <N>` or `--all` |
+| **Context lines (`-A`/`-B`/`-C`)** | Up to **`50`** lines around a match | Use `vx slice <file>:<start>-<end>` for larger ranges |
+| **`slice` output budget** | **`~1,200` tokens** per call | Pass `-b <TOK>` or follow the `# next: slice ...` hint |
+| **`batch` fan-out &amp; budget** | Up to **`24`** parallel commands · **`3,200`-token** shared budget | Pass `-b <TOK>` or `--all` (one bad flag never aborts siblings) |
+| **`investigate` cross-file graph** | Covers up to **`4,000`** code files; co-change skips commits touching **`> 30`** files | Exact text/symbol matches remain unbounded; narrow with `-r <subdir>` on giant monorepos |
+| **Regex engine** | Linear-time (no catastrophic backtracking / ReDoS) | No lookarounds (`(?=...)`, `(?!...)`) or backrefs; use `--and`/`--not` or `-F` |
+| **`search` scope** | **Filename-only** (not file contents) | Use `vx grep` for content search |
+| **Sensitive files** | `.env`, `.ssh/`, key files, credential stores blocked (`exit 77`) | Intentionally non-overridable (even with `-u`/`--allow-sensitive` or symlinks) |
+| **Platforms &amp; signing** | Windows `x86_64`, Linux `x86_64`, macOS `arm64` · unsigned binaries | No Linux `arm64` or macOS Intel yet; verify `SHA256SUMS.txt` &amp; VirusTotal below |
+| **Distribution** | Compiled binaries only (no source code published) | Self-verify offline, deny-list, and checksums in [`SECURITY.md`](./SECURITY.md) |
+| **Cold start vs warm** | First query builds the local index (`macOS` cold `3.08s` vs `rg 1.02s`) | Queries #2+ run in **`0.16–33 ms`** (persistent MCP or warm CLI) |
 
 <br>
 
