@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="264" viewBox="0 0 880 264" fill="none">
+  <rect width="880" height="264" fill="#FFFFFF"/>
+  <text x="0" y="20" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#6B7280" letter-spacing="0.7">HONEST COLD #1 (FIRST UNINDEXED RUN)  ·  LOWER IS BETTER</text>
+  <rect x="614" y="12" width="10" height="8" rx="1.5" fill="#D94E1F"/>
+  <text x="630" y="20" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#111827">vx CLI</text>
+  <rect x="708" y="12" width="10" height="8" rx="1.5" fill="#CBD5E1"/>
+  <text x="724" y="20" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#6B7280">ripgrep</text>
+  <text x="880" y="20" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#6B7280" letter-spacing="0.5">RATIO</text>
+  <line x1="0" y1="34" x2="880" y2="34" stroke="#D0D7DE"/>
+  <line x1="290" y1="34" x2="290" y2="232" stroke="#E5E7EB"/>
+  <g transform="translate(0, 48)">
+    <text x="0" y="18" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#111827">Linux · torvalds/linux (run eaa84b8)</text>
+    <text x="0" y="34" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#6B7280">drop_caches=3 before both vx &amp; rg</text>
+    <rect x="290" y="8" width="322" height="10" rx="2" fill="#D94E1F"/>
+    <text x="620" y="17" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#111827">12.75 s</text>
+    <rect x="290" y="24" width="408" height="10" rx="2" fill="#CBD5E1"/>
+    <text x="706" y="33" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#6B7280">16.16 s</text>
+    <text x="880" y="25" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#D94E1F">1.27×</text>
+  </g>
+  <g transform="translate(0, 106)">
+    <text x="0" y="18" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#111827">Linux · torvalds/linux (v1.6.x)</text>
+    <text x="0" y="34" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#6B7280">drop_caches=3 before both vx &amp; rg</text>
+    <rect x="290" y="8" width="329" height="10" rx="2" fill="#D94E1F"/>
+    <text x="627" y="17" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#111827">13.09 s</text>
+    <rect x="290" y="24" width="408" height="10" rx="2" fill="#CBD5E1"/>
+    <text x="706" y="33" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#6B7280">16.21 s</text>
+    <text x="880" y="25" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#D94E1F">1.24×</text>
+  </g>
+  <g transform="translate(0, 164)">
+    <text x="0" y="18" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#111827">macOS · torvalds/linux (v1.6.x)</text>
+    <text x="0" y="34" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#6B7280">unpriv Darwin (no cache drop for rg)</text>
+    <rect x="290" y="8" width="408" height="10" rx="2" fill="#6B7280"/>
+    <text x="706" y="17" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#111827">1.08 s</text>
+    <rect x="290" y="24" width="348" height="10" rx="2" fill="#CBD5E1"/>
+    <text x="646" y="33" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#6B7280">0.92 s</text>
+    <text x="880" y="25" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#6B7280">0.86×</text>
+  </g>
+  <line x1="0" y1="232" x2="880" y2="232" stroke="#E5E7EB"/>
+  <text x="0" y="251" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#6B7280">macOS cold improved from 5.96–8.12 s down to 1.08 s in v1.6.x · queries #2+ run 12×–1,112× faster than rg</text>
+</svg>

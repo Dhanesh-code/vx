@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="380" viewBox="0 0 880 380" fill="none">
+  <rect width="880" height="380" fill="#0D1117"/>
+  <text x="0" y="20" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#6E7681" letter-spacing="0.7">CONTEXT WINDOW IMPACT  ·  LOWER IS BETTER</text>
+  <rect x="614" y="12" width="10" height="8" rx="1.5" fill="#F26430"/>
+  <text x="630" y="20" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#E6EDF3">vx out</text>
+  <rect x="708" y="12" width="10" height="8" rx="1.5" fill="#3D444D"/>
+  <text x="724" y="20" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#6E7681">raw out</text>
+  <text x="880" y="20" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#6E7681" letter-spacing="0.5">SAVED</text>
+  <line x1="0" y1="34" x2="880" y2="34" stroke="#30363D"/>
+  <line x1="290" y1="34" x2="290" y2="348" stroke="#21262D"/>
+  <g transform="translate(0, 48)">
+    <text x="0" y="18" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#E6EDF3">Cold orient + grep (torvalds/linux)</text>
+    <text x="0" y="34" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#6E7681">batch ctx + summary · vs fd + rg</text>
+    <rect x="290" y="8" width="3" height="10" rx="2" fill="#F26430"/>
+    <text x="301" y="17" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#E6EDF3">615 tok</text>
+    <rect x="290" y="24" width="408" height="10" rx="2" fill="#3D444D"/>
+    <text x="706" y="33" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#6E7681">2,141,447 tok</text>
+    <text x="880" y="25" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#3FB950">100.0%</text>
+  </g>
+  <g transform="translate(0, 106)">
+    <text x="0" y="18" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#E6EDF3">5,000-line test log (vx trim)</text>
+    <text x="0" y="34" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#6E7681">3/3 errors preserved · 0 dropped</text>
+    <rect x="290" y="8" width="3" height="10" rx="2" fill="#F26430"/>
+    <text x="301" y="17" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#E6EDF3">92 tok</text>
+    <rect x="290" y="24" width="408" height="10" rx="2" fill="#3D444D"/>
+    <text x="706" y="33" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#6E7681">35,990 tok</text>
+    <text x="880" y="25" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#3FB950">99.7%</text>
+  </g>
+  <g transform="translate(0, 164)">
+    <text x="0" y="18" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#E6EDF3">Enclosing block (slice --block)</text>
+    <text x="0" y="34" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#6E7681">borrow_set.rs · vs full file read</text>
+    <rect x="290" y="8" width="24" height="10" rx="2" fill="#F26430"/>
+    <text x="322" y="17" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#E6EDF3">367 tok</text>
+    <rect x="290" y="24" width="408" height="10" rx="2" fill="#3D444D"/>
+    <text x="706" y="33" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#6E7681">6,314 tok</text>
+    <text x="880" y="25" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#3FB950">94.2%</text>
+  </g>
+  <g transform="translate(0, 222)">
+    <text x="0" y="18" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#E6EDF3">Ranked summary (TypeckResults)</text>
+    <text x="0" y="34" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#6E7681">rust-lang/rust · vs raw rg -n</text>
+    <rect x="290" y="8" width="32" height="10" rx="2" fill="#F26430"/>
+    <text x="330" y="17" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#E6EDF3">638 tok</text>
+    <rect x="290" y="24" width="408" height="10" rx="2" fill="#3D444D"/>
+    <text x="706" y="33" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#6E7681">8,171 tok</text>
+    <text x="880" y="25" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#3FB950">92.2%</text>
+  </g>
+  <g transform="translate(0, 280)">
+    <text x="0" y="18" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#E6EDF3">Localize symbol (batch --dedupe)</text>
+    <text x="0" y="34" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#6E7681">MirBorrowckCtxt · def + callers</text>
+    <rect x="290" y="8" width="200" height="10" rx="2" fill="#F26430"/>
+    <text x="498" y="17" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#E6EDF3">1,238 tok</text>
+    <rect x="290" y="24" width="408" height="10" rx="2" fill="#3D444D"/>
+    <text x="706" y="33" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#6E7681">2,524 tok</text>
+    <text x="880" y="25" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#3FB950">51.0%</text>
+  </g>
+  <line x1="0" y1="348" x2="880" y2="348" stroke="#21262D"/>
+  <text x="0" y="367" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#6E7681">Tokens estimated as bytes / 4 · Linear scale per row · sub-1% bars clamped to 3 px min · verified on Linux v1.6.x CI</text>
+</svg>

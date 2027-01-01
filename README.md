@@ -141,11 +141,11 @@ $ vx slice src/router.rs 12-16
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/bench-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/bench-light.svg">
-    <img alt="vx vs ripgrep benchmark comparison" src="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/bench-dark.svg" width="100%">
+    <img alt="vx MCP vs baseline benchmark comparison" src="https://raw.githubusercontent.com/Dhanesh-code/vx/main/assets/bench-dark.svg" width="100%">
   </picture>
 </p>
 
-> Full **Windows**, **Linux CI**, and **macOS ARM64 CI** tables (`torvalds/linux`, `rust-lang/rust`, `ugrep`, `fd`, `1 GB` scan, persistent MCP stdio, full feature suite `A1–A17`, and **honest caveats**): see **[BENCHMARKS.md](./BENCHMARKS.md)**.
+> Full **Windows**, **Linux**, and **macOS ARM64** scorecard, token-reduction &amp; cold-start charts, `150k+`-file `llvm-project`, `1 GB` unindexed scans, `ugrep`/`fd`/`git`, collapsible raw parity tables, and **honest caveats**: see **[BENCHMARKS.md](./BENCHMARKS.md)**.
 
 <br>
 
@@ -228,7 +228,8 @@ rm -f ~/.local/bin/vx ~/.local/bin/vortex-agentd
 
 | Area | Default Cap / Behavior | Override / Workaround |
 | :--- | :--- | :--- |
-| **Single-file size (`grep`)** | **`4 MB`** (`--profile code`) · **`32 MB`** (`--profile all`) | Pass `--max-filesize 512M` or `2G` (benchmarked up to `1 GB` unindexed) |
+| **Verified scale (monorepo)** | **`150k+` files** (`llvm/llvm-project`, Linux + macOS: `grep` `1.9–3.4 ms`, `investigate` `14.7–15.9 ms` MCP) | `250,000` files/root overlay cap · not yet benchmarked above `250k` |
+| **Single-file size (`grep`)** | **`4 MB`** (`--profile code`) · **`32 MB`** (`--profile all`) | `--max-filesize 2G` · verified **`~1 GB`** full scan (`9.5–13.7 GB/s` across 3 OSes) |
 | **Matches per file (`grep`)** | Adaptive: **`50`** (1 file), **`20`** (2–3), **`12`** (4–10), **`8`** (>10 files) | Overflow lines fold into `# more_lines=`; pass `-m <N>` or `--all` |
 | **Context lines (`-A`/`-B`/`-C`)** | Up to **`50`** lines around a match | Use `vx slice <file>:<start>-<end>` for larger ranges |
 | **`slice` output budget** | **`~1,200` tokens** per call | Pass `-b <TOK>` or follow the `# next: slice ...` hint |
@@ -236,10 +237,10 @@ rm -f ~/.local/bin/vx ~/.local/bin/vortex-agentd
 | **`investigate` cross-file graph** | Covers up to **`4,000`** code files; co-change skips commits touching **`> 30`** files | Exact text/symbol matches remain unbounded; narrow with `-r <subdir>` on giant monorepos |
 | **Regex engine** | Linear-time (no catastrophic backtracking / ReDoS) | No lookarounds (`(?=...)`, `(?!...)`) or backrefs; use `--and`/`--not` or `-F` |
 | **`search` scope** | **Filename-only** (not file contents) | Use `vx grep` for content search |
-| **Sensitive files** | `.env`, `.ssh/`, key files, credential stores blocked (`exit 77`) | Intentionally non-overridable (even with `-u`/`--allow-sensitive` or symlinks) |
+| **Sensitive files** | `.env`, `.env.*`, `*.env`, `.ssh/`, key files, credential stores blocked (`exit 77`) | Cold scans, live post-warm updates, symlinks, junctions &amp; in-tree hardlinks (see [`SECURITY.md`](./SECURITY.md)) |
 | **Platforms &amp; signing** | Windows `x86_64`, Linux `x86_64`, macOS `arm64` · unsigned binaries | No Linux `arm64` or macOS Intel yet; verify `SHA256SUMS.txt` &amp; VirusTotal below |
 | **Distribution** | Compiled binaries only (no source code published) | Self-verify offline, deny-list, and checksums in [`SECURITY.md`](./SECURITY.md) |
-| **Cold start vs warm** | First query builds the local index (`Linux` `12.8–13.1s` vs `rg 16.2s`; `macOS` `1.08s` vs `rg 0.92s`) | Queries #2+ run in **`0.06–33 ms`** (persistent MCP or warm CLI) |
+| **Cold start vs warm** | First query builds the local index (`Linux` `12.8–13.1s` vs `rg 16.2s`; `macOS` `1.08s` vs `rg 0.92s`) | Queries #2+ run in **`0.06–33 ms`** (Win Defender uncached initial build `80.65s`; restart reload `575ms`) |
 
 <br>
 

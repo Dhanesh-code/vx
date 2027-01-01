@@ -1,42 +1,58 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="316" viewBox="0 0 880 316" fill="none">
-  <rect width="880" height="316" fill="#0D1117"/>
-  <text x="0" y="20" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#6E7681" letter-spacing="0.8">vx vs ripgrep  ·  LOWER IS BETTER  ·  LINEAR SCALE PER ROW</text>
-  <rect x="668" y="12" width="10" height="8" rx="1" fill="#F26430"/>
-  <text x="684" y="20" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#E6EDF3">vx</text>
-  <rect x="730" y="12" width="10" height="8" rx="1" fill="#3D444D"/>
-  <text x="746" y="20" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#6E7681">ripgrep</text>
-  <text x="880" y="20" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#6E7681">SPEEDUP</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="380" viewBox="0 0 880 380" fill="none">
+  <rect width="880" height="380" fill="#0D1117"/>
+  <text x="0" y="20" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#6E7681" letter-spacing="0.7">v1.6.1  ·  vx MCP vs BASELINE  ·  LOWER IS BETTER</text>
+  <rect x="614" y="12" width="10" height="8" rx="1.5" fill="#F26430"/>
+  <text x="630" y="20" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#E6EDF3">vx MCP</text>
+  <rect x="708" y="12" width="10" height="8" rx="1.5" fill="#3D444D"/>
+  <text x="724" y="20" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#6E7681">baseline</text>
+  <text x="880" y="20" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#6E7681" letter-spacing="0.5">SPEEDUP</text>
   <line x1="0" y1="34" x2="880" y2="34" stroke="#30363D"/>
-  <line x1="272" y1="34" x2="272" y2="292" stroke="#21262D"/>
-  
-  <text x="0" y="70" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#E6EDF3">Single-file 274 MB (-c)</text>
-  <text x="0" y="86" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#6E7681">431,006 hits · Windows local</text>
-  <rect x="272" y="60" width="119" height="10" rx="1" fill="#F26430"/>
-  <text x="399" y="69" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#E6EDF3">35.10 ms</text>
-  <rect x="272" y="76" width="420" height="10" rx="1" fill="#3D444D"/>
-  <text x="700" y="85" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#6E7681">123.5 ms</text>
-  <text x="880" y="74" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#F26430">3.5×</text>
-  <text x="0" y="130" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#E6EDF3">Single-file 1.09 GB (-c)</text>
-  <text x="0" y="146" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#6E7681">428 hits · Windows local</text>
-  <rect x="272" y="120" width="121" height="10" rx="1" fill="#F26430"/>
-  <text x="401" y="129" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#E6EDF3">115.20 ms</text>
-  <rect x="272" y="136" width="420" height="10" rx="1" fill="#3D444D"/>
-  <text x="700" y="145" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#6E7681">401.2 ms</text>
-  <text x="880" y="134" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#F26430">3.5×</text>
-  <text x="0" y="190" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#E6EDF3">No-literal regex cliff</text>
-  <text x="0" y="206" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#6E7681">[A-Za-z]{30} · Linux CI</text>
-  <rect x="272" y="180" width="33" height="10" rx="1" fill="#F26430"/>
-  <text x="313" y="189" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#E6EDF3">24.20 ms</text>
-  <rect x="272" y="196" width="420" height="10" rx="1" fill="#3D444D"/>
-  <text x="700" y="205" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#6E7681">303.9 ms</text>
-  <text x="880" y="194" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#F26430">12.6×</text>
-  <text x="0" y="250" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#E6EDF3">Warm repo search</text>
-  <text x="0" y="266" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#6E7681">rust-lang/rust 64k+ · Linux CI</text>
-  <rect x="272" y="240" width="3" height="10" rx="1" fill="#F26430"/>
-  <text x="283" y="249" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#E6EDF3">1.80 ms</text>
-  <rect x="272" y="256" width="420" height="10" rx="1" fill="#3D444D"/>
-  <text x="700" y="265" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#6E7681">367.7 ms</text>
-  <text x="880" y="254" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#F26430">205×</text>
-  <line x1="0" y1="292" x2="880" y2="292" stroke="#21262D"/>
-  <text x="0" y="309" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#6E7681">Exact hit parity verified · Warm repo bar clamped to 3 px min · Full tables &amp; honest caveats in BENCHMARKS.md</text>
+  <line x1="290" y1="34" x2="290" y2="348" stroke="#21262D"/>
+  <g transform="translate(0, 48)">
+    <text x="0" y="18" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#E6EDF3">Warm repo search (rust-lang/rust)</text>
+    <text x="0" y="34" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#6E7681">65k+ files · Linux · exact 17/17 files</text>
+    <rect x="290" y="8" width="3" height="10" rx="2" fill="#F26430"/>
+    <text x="301" y="17" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#E6EDF3">0.62 ms</text>
+    <rect x="290" y="24" width="408" height="10" rx="2" fill="#3D444D"/>
+    <text x="706" y="33" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#6E7681">rg 433.3 ms</text>
+    <text x="880" y="25" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#F26430">702×</text>
+  </g>
+  <g transform="translate(0, 106)">
+    <text x="0" y="18" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#E6EDF3">Monorepo investigate (llvm-project)</text>
+    <text x="0" y="34" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#6E7681">150k+ files · macOS · auto-expanded</text>
+    <rect x="290" y="8" width="4" height="10" rx="2" fill="#F26430"/>
+    <text x="302" y="17" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#E6EDF3">14.71 ms</text>
+    <rect x="290" y="24" width="408" height="10" rx="2" fill="#3D444D"/>
+    <text x="706" y="33" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#6E7681">rg 1,433 ms</text>
+    <text x="880" y="25" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#F26430">97.4×</text>
+  </g>
+  <g transform="translate(0, 164)">
+    <text x="0" y="18" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#E6EDF3">Monorepo diff --stat (llvm-project)</text>
+    <text x="0" y="34" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#6E7681">150k+ files · Linux · clean watch</text>
+    <rect x="290" y="8" width="3" height="10" rx="2" fill="#F26430"/>
+    <text x="301" y="17" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#E6EDF3">0.08 ms</text>
+    <rect x="290" y="24" width="408" height="10" rx="2" fill="#3D444D"/>
+    <text x="706" y="33" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#6E7681">git 350.2 ms</text>
+    <text x="880" y="25" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#F26430">4,267×</text>
+  </g>
+  <g transform="translate(0, 222)">
+    <text x="0" y="18" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#E6EDF3">Wildcard search *.rs (-n 50)</text>
+    <text x="0" y="34" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#6E7681">rust-lang/rust · macOS · vs fd</text>
+    <rect x="290" y="8" width="13" height="10" rx="2" fill="#F26430"/>
+    <text x="311" y="17" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#E6EDF3">0.11 ms</text>
+    <rect x="290" y="24" width="408" height="10" rx="2" fill="#3D444D"/>
+    <text x="706" y="33" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#6E7681">fd 3.44 ms</text>
+    <text x="880" y="25" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#F26430">30.5×</text>
+  </g>
+  <g transform="translate(0, 280)">
+    <text x="0" y="18" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#E6EDF3">Single-file 1 GB (-c full scan)</text>
+    <text x="0" y="34" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#6E7681">1,042 MB unindexed · macOS · 212 hits</text>
+    <rect x="290" y="8" width="205" height="10" rx="2" fill="#F26430"/>
+    <text x="503" y="17" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#E6EDF3">75.62 ms</text>
+    <rect x="290" y="24" width="408" height="10" rx="2" fill="#3D444D"/>
+    <text x="706" y="33" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#6E7681">rg 150.2 ms</text>
+    <text x="880" y="25" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#F26430">1.99×</text>
+  </g>
+  <line x1="0" y1="348" x2="880" y2="348" stroke="#21262D"/>
+  <text x="0" y="367" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#6E7681">Linear scale per row · sub-ms bars clamped to 3 px min · exact hit parity · full CLI + MCP + caveats in BENCHMARKS.md</text>
 </svg>
