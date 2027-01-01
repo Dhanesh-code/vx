@@ -2,12 +2,20 @@
 
 All notable changes to public `vx` releases are documented here.
 
-## [1.6.1] — 2027-01-01 *(recommended security patch over `v1.6.0`)*
+## [1.6.1] — 2027-01-01 *(recommended upgrade — includes all `v1.6.0` improvements)*
 
 ### Security
-- **Closed live-update deny-list gap (Issue [#1](https://github.com/Dhanesh-code/vx/issues/1) deep follow-up):** Sensitive files, resolved symlinks, and in-tree hardlinks (including reverse links such as linking an existing file to `.env`) created or modified *after* a repository is already indexed are now blocked and evicted consistently across Windows, Linux, and macOS during live updates, reloads, `grep -r`, `investigate`, `search`, and `slice`.
+- **Closed live-update deny-list gap (Issue [#1](https://github.com/Dhanesh-code/vx/issues/1) follow-up):** Sensitive files, resolved symlinks, and in-tree hardlinks (including reverse links such as linking an existing file to `.env`) created or modified *after* a repository is already indexed are now blocked and evicted consistently across Windows, Linux, and macOS during live updates, reloads, `grep -r`, `investigate`, `search`, and `slice`.
 - **Consistent `*.env` blocking:** Daemon checks now match named `*.env` files (e.g. `prod.env`), keeping `*.example.env`, `*.sample.env`, and `*.template.env` allowed — matching CLI behavior across all three OSes.
-- **Expanded cross-platform regression tests:** CI on Linux and macOS (and local NTFS verification on Windows) now covers live post-warm creation of `.env`, `prod.env`, `.ssh/id_rsa`, in-tree/out-of-tree symlinks, hardlinks, and symlink-to-hardlink chains across `grep`, `-uuu`, `investigate`, and `slice`.
+- **Expanded cross-platform regression tests:** CI on Linux and macOS (and local NTFS verification on Windows) now covers cold and live post-warm creation of `.env`, `prod.env`, `.ssh/id_rsa`, in-tree/out-of-tree symlinks, hardlinks, and symlink-to-hardlink chains across `grep`, `-uuu`, `investigate`, and `slice`.
+
+### Highlights Included from `v1.6.0`
+- **`vx investigate`:** **`3.47–6.01 ms` MCP** (`6.09–8.89 ms` CLI, **`95x–123x`** vs `rg`) on `rust-lang/rust` (`65k+` files) and **`14.71–15.86 ms` MCP** on `llvm/llvm-project` (`150k+` files).
+- **`vx ctx --symbols` & `vx batch --dedupe`:** `ctx --symbols` down to **`6.89–9.83 ms` MCP** (**6x–10x** faster than `v1.5.0`); 4-command `batch --dedupe` down to **`9.70–11.49 ms` MCP** (**6x–7x** faster than `v1.5.0`).
+- **`vx diff --stat`:** Clean-tree checks stay **`0.08–0.20 ms` MCP** (`0.74–5.01 ms` CLI) with faster handling for small sets of modified tracked files.
+- **Cold scans & file search:** Linux cold first run on `torvalds/linux` (`drop_caches=3`) runs in **`12.75–13.09 s` vs `rg 16.16–16.21 s` (`1.24x–1.27x` faster cold)**; macOS ARM64 cold first run dropped from `5.96–8.12 s` to **`1.08 s`** (`vs rg 0.92 s`); wildcard search beats `fd` on CLI (**`1.0x–1.6x`**) and MCP (**`7.5x–36.7x`**).
+- **Boolean grep flag fix & parity:** Fixed `-b`/`--budget`, `-m`, `-t`/`-T`, `-g`/`--ext`, and `-A`/`-B`/`-C` parsing in `grep --and/--not`; added cross-platform low-priority background indexing parity and concurrency stability fixes.
+- **VirusTotal (`v1.6.1`):** Windows `1 / 59` (unsigned binary; 58 clean), Linux `0 / 60`, macOS `0 / 63`.
 
 ## [1.6.0] — 2027-01-01 *(superseded by `v1.6.1`)*
 

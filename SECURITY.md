@@ -21,11 +21,11 @@ Every release archive ships with `SHA256SUMS.txt`. Updated VirusTotal scan links
 
 | Platform | Archive | SHA-256 | VirusTotal |
 | :--- | :--- | :--- | :--- |
-| Windows (x86_64) | `vx-windows-x86_64.zip` | `64f4ecf4aefee2d2e0ea05d39cd0ab2b4b3a138f8851e76e319794f774d2ff26` | [Scan pending](https://www.virustotal.com/gui/file/64f4ecf4aefee2d2e0ea05d39cd0ab2b4b3a138f8851e76e319794f774d2ff26) |
-| Linux (x86_64) | `vx-linux-x86_64.tar.gz` | `9adf5312c4f4fea4beb9c5d55990102aceae9c157ae57e0ded24f8d37161ce45` | [Scan pending](https://www.virustotal.com/gui/file/9adf5312c4f4fea4beb9c5d55990102aceae9c157ae57e0ded24f8d37161ce45) |
-| macOS (arm64) | `vx-macos-arm64.tar.gz` | `b7f3b119756ddb7e8657f2b866534129aa8996436f409a588cfec94b80a012c3` | [Scan pending](https://www.virustotal.com/gui/file/b7f3b119756ddb7e8657f2b866534129aa8996436f409a588cfec94b80a012c3) |
+| Windows (x86_64) | `vx-windows-x86_64.zip` | `64f4ecf4aefee2d2e0ea05d39cd0ab2b4b3a138f8851e76e319794f774d2ff26` | [1 / 59](https://www.virustotal.com/gui/file/64f4ecf4aefee2d2e0ea05d39cd0ab2b4b3a138f8851e76e319794f774d2ff26) * |
+| Linux (x86_64) | `vx-linux-x86_64.tar.gz` | `9adf5312c4f4fea4beb9c5d55990102aceae9c157ae57e0ded24f8d37161ce45` | [0 / 60](https://www.virustotal.com/gui/file/9adf5312c4f4fea4beb9c5d55990102aceae9c157ae57e0ded24f8d37161ce45) |
+| macOS (arm64) | `vx-macos-arm64.tar.gz` | `b7f3b119756ddb7e8657f2b866534129aa8996436f409a588cfec94b80a012c3` | [0 / 63](https://www.virustotal.com/gui/file/b7f3b119756ddb7e8657f2b866534129aa8996436f409a588cfec94b80a012c3) |
 
-*\* Unsigned binaries; verify against `SHA256SUMS.txt`. Updated VirusTotal counts will be posted once the scan completes (previous `v1.6.0` build: Windows `1/49` Bkav Pro, Linux `0/61`, macOS `0/63`).*
+*\* Windows: 1 flag on an unsigned binary; the other 58 security vendors report clean.*
 
 ### 2. Verify Archive Checksums
 

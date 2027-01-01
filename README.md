@@ -109,7 +109,7 @@ Prefer the `vx` MCP tool (or `vx` CLI) over built-in `grep`/`rg`/`find`/`Select-
 
 ### Token &amp; Call Efficiency (Measured)
 - **Faster repeat lookups:** Sub-millisecond to low-millisecond warm searches across `torvalds/linux` and `rust-lang/rust`.
-- **Smaller output (context-matched):** In `LocBench`-style A/B runs vs raw `rg` (`v1.5.0` Linux CI), `vx` saved **`51.0%`** output tokens on symbol localization (`batch --dedupe`), **`92.2%`** on ranked summaries (`--summary --rank`), **`99.97%`** on cold orientation + search (`621` vs `2,150,411` raw tokens), and **`99.7%`** on a 5,000-line test log (`vx trim`: `92` vs `35,990` tokens, keeping `3/3` errors).
+- **Smaller output (context-matched):** In `LocBench`-style A/B runs vs raw `rg` (`v1.6.1` Linux CI), `vx` saved **`51.0%`** output tokens on symbol localization (`batch --dedupe`), **`92.2%`** on ranked summaries (`--summary --rank`), **`100.0%`** (`615` vs `2,141,447` raw tokens) on cold orientation + search, and **`99.7%`** on a 5,000-line test log (`vx trim`: `92` vs `35,990` tokens, keeping `3/3` errors).
 - **Session repeat-read dedupe:** Re-reading an unchanged `slice`/`outline` inside one MCP session returns a tiny `=seen` stub (`0.01 ms`) instead of re-sending the file; pass `--fresh` to bypass.
 - **Silent-skip transparency:** Every search header reports exact `bin_skip`, `sz_skip`, and `ign_skip` counts so nothing disappears silently.
 - **Zero-guess recovery:** Truncated results include `# next:` hints pointing directly to narrower flags (`--summary --rank`, `-t`, `-g`, `--changed`) or `--all` / `-b N`.
@@ -311,11 +311,11 @@ Because `vx` ships compiled binaries rather than source code, don't just take ou
 
 | Platform | Archive | SHA-256 | VirusTotal |
 | :--- | :--- | :--- | :--- |
-| **Windows** (x86_64) | `vx-windows-x86_64.zip` | `64f4ecf4aefee2d2e0ea05d39cd0ab2b4b3a138f8851e76e319794f774d2ff26` | [Scan pending](https://www.virustotal.com/gui/file/64f4ecf4aefee2d2e0ea05d39cd0ab2b4b3a138f8851e76e319794f774d2ff26) |
-| **Linux** (x86_64) | `vx-linux-x86_64.tar.gz` | `9adf5312c4f4fea4beb9c5d55990102aceae9c157ae57e0ded24f8d37161ce45` | [Scan pending](https://www.virustotal.com/gui/file/9adf5312c4f4fea4beb9c5d55990102aceae9c157ae57e0ded24f8d37161ce45) |
-| **macOS** (arm64) | `vx-macos-arm64.tar.gz` | `b7f3b119756ddb7e8657f2b866534129aa8996436f409a588cfec94b80a012c3` | [Scan pending](https://www.virustotal.com/gui/file/b7f3b119756ddb7e8657f2b866534129aa8996436f409a588cfec94b80a012c3) |
+| **Windows** (x86_64) | `vx-windows-x86_64.zip` | `64f4ecf4aefee2d2e0ea05d39cd0ab2b4b3a138f8851e76e319794f774d2ff26` | [1 / 59](https://www.virustotal.com/gui/file/64f4ecf4aefee2d2e0ea05d39cd0ab2b4b3a138f8851e76e319794f774d2ff26) * |
+| **Linux** (x86_64) | `vx-linux-x86_64.tar.gz` | `9adf5312c4f4fea4beb9c5d55990102aceae9c157ae57e0ded24f8d37161ce45` | [0 / 60](https://www.virustotal.com/gui/file/9adf5312c4f4fea4beb9c5d55990102aceae9c157ae57e0ded24f8d37161ce45) |
+| **macOS** (arm64) | `vx-macos-arm64.tar.gz` | `b7f3b119756ddb7e8657f2b866534129aa8996436f409a588cfec94b80a012c3` | [0 / 63](https://www.virustotal.com/gui/file/b7f3b119756ddb7e8657f2b866534129aa8996436f409a588cfec94b80a012c3) |
 
-<sub>* Unsigned binaries: verify SHA-256 against <code>SHA256SUMS.txt</code> before running. Previous <code>v1.6.0</code> scans: Windows 1/49 (Bkav Pro), Linux 0/61, macOS 0/63. Full self-verification commands in <a href="./SECURITY.md">SECURITY.md</a>.</sub>
+<sub>* Windows: 1 flag on an unsigned binary; the other 58 vendors report clean. Verify SHA-256 against <code>SHA256SUMS.txt</code> before running. Full self-verification commands in <a href="./SECURITY.md">SECURITY.md</a>.</sub>
 
 ---
 

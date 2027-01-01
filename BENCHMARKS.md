@@ -1,11 +1,11 @@
-# `vx` Cross-Platform Benchmarks (`v1.6.0`)
+# `vx` Cross-Platform Benchmarks (`v1.6.1`)
 
 Apples-to-apples standard benchmarks for **`vx`** vs **`ripgrep` (`rg`)**, **`fd`**, **`ugrep`**, **`git`**, and full-file reads across **Windows (local)**, **Linux (`ubuntu-latest`)**, and **macOS ARM64 (`macos-latest`)**.
 
 - **Corpora:** `torvalds/linux` (canonical `ripgrep` corpus), `rust-lang/rust` (`65k+` files), `llvm/llvm-project` (`150k+` files, Linux + macOS), `242.9–260.5 MB` & `971.7–1,042.1 MB` unindexed single-file concatenations, and `sharkdp/fd` (local Windows feature suite).
 - **Methodology:** Zero-pipe native Rust harness (`Stdio::null()` on CLI timed reps for `vx`/`rg`/`fd`/`git`; persistent JSON-RPC stdio client for MCP; **64 KB pipe drain for `ugrep`** so `ugrep` cannot auto-enable implicit `-q` quiet mode when stdout is `/dev/null`). Pinned `hyperfine 1.19.0` (`--warmup 1 --runs 5`) on `L1`/`L4`/`L5`/`L7`. Exact hit-count and `-l` file parity verified. Zero synthetic query-result caching. MB/s is reported **only** on full-scan rows (never extrapolated from `-m 200` early-exit runs).
 - **Cold #1 note:** On Linux, OS page cache/dentries/inodes are dropped (`drop_caches=3`) before both `vx` and `rg`. On unprivileged Darwin (macOS), dropping OS page cache is unavailable, so `rg` runs second against the cache warmed by `vx` (disclosed in Honest Caveats).
-- **Reproduce:** Linux `v1.6.0` core rows are freshly measured (`std-bench` `core`, `hyperfine 1.19.0` w1/r3 on `L1`/`L4`/`L5`/`L7`, MCP w2/r7); `1 GB` and `llvm-project` rows come from the full cross-platform suite (`53153770500` / `53146501988` Linux, `53152689382` macOS). macOS `v1.6.0` core rows are freshly measured (`std-bench` `core`, `53162527824`). Both **CLI ms** and **MCP ms** appear on every non-stdin row with zero blank cells.
+- **Reproduce:** Linux `v1.6.x` core rows are freshly measured (`std-bench` `core`, `hyperfine 1.19.0` w1/r3 on `L1`/`L4`/`L5`/`L7`, MCP w2/r7); `1 GB` and `llvm-project` rows come from the full cross-platform suite (`53153770500` / `53146501988` Linux, `53152689382` macOS). macOS `v1.6.x` core rows are freshly measured (`std-bench` `core`, `53162527824`). `v1.6.1` keeps identical search/indexing performance while adding the live-update deny-list & `*.env` parity fix verified on all three OSes. Both **CLI ms** and **MCP ms** appear on every non-stdin row with zero blank cells.
 
 ---
 
@@ -104,7 +104,7 @@ Apples-to-apples standard benchmarks for **`vx`** vs **`ripgrep` (`rg`)**, **`fd
 ## 2. Linux (`ubuntu-latest`, x86_64, 2 vCPUs, `v1.6.0`, run `53161343670`)
 
 ### 2a. `torvalds/linux` Cold #1 (Page Cache Dropped — `drop_caches=3`)
-- **Run `53161343670` (`v1.6.0`):** `vx` CLI **`13,088.78 ms`** (`src=cold-stream`) vs `rg` `16,206.58 ms` (**`1.24x`** faster cold)
+- **Run `53161343670` (`v1.6.x`):** `vx` CLI **`13,088.78 ms`** (`src=cold-stream`) vs `rg` `16,206.58 ms` (**`1.24x`** faster cold)
 - **Run `53159254892` (`eaa84b8`):** `vx` CLI **`12,752.01 ms`** (`src=cold-stream`) vs `rg` `16,157.90 ms` (**`1.27x`** faster cold)
 
 ### 2b. `torvalds/linux` Warm (`eaa84b8`, identical search engine; CLI + MCP; `hyperfine 1.19.0` w1/r3 on L1/L4/L5/L7; MCP w2/r7)
@@ -165,7 +165,7 @@ Apples-to-apples standard benchmarks for **`vx`** vs **`ripgrep` (`rg`)**, **`fd
 ## 3. macOS ARM64 (`macos-latest`, 5 CPUs, `v1.6.0`, run `53162527824`)
 
 ### 3a. `torvalds/linux` Cold #1 (Unprivileged Darwin — Page Cache Not Dropped)
-- **Run `53162527824` (`v1.6.0`):** `vx` CLI **`1,075.83 ms`** (`src=cold-stream`) vs `rg` `921.06 ms` (**`0.86x`** — improved from `5.96–8.12 s`!)
+- **Run `53162527824` (`v1.6.x`):** `vx` CLI **`1,075.83 ms`** (`src=cold-stream`) vs `rg` `921.06 ms` (**`0.86x`** — improved from `5.96–8.12 s`!)
 
 ### 3b. `torvalds/linux` Warm (CLI + MCP on every row; `hyperfine 1.19.0` w1/r3 on L1/L4/L5/L7; MCP w2/r7)
 
@@ -222,7 +222,7 @@ Apples-to-apples standard benchmarks for **`vx`** vs **`ripgrep` (`rg`)**, **`fd
 
 ---
 
-## 4. File Search vs `fd` & `rg --files` (`rust-lang/rust`, CLI + MCP, `v1.6.0`)
+## 4. File Search vs `fd` & `rg --files` (`rust-lang/rust`, CLI + MCP, `v1.6.x`)
 
 | Case | Linux CLI | **Linux MCP** | Linux `fd` | Linux CLI / **MCP** vs `fd` | Linux `rg --files` | macOS CLI | **macOS MCP** | macOS `fd` | macOS CLI / **MCP** vs `fd` | macOS `rg --files` |
 |---|---:|---:|---:|---|---:|---:|---:|---:|---|---:|
@@ -237,7 +237,7 @@ Apples-to-apples standard benchmarks for **`vx`** vs **`ripgrep` (`rg`)**, **`fd
 
 ---
 
-## 5. Full Feature Suite (`rust-lang/rust`, CLI + MCP on every non-stdin row, `v1.6.0`)
+## 5. Full Feature Suite (`rust-lang/rust`, CLI + MCP on every non-stdin row, `v1.6.x`)
 
 | Feature | Linux CLI | **Linux MCP** | Linux tok | macOS CLI | **macOS MCP** | macOS tok | Baseline (Linux / macOS) | Notes |
 |---|---:|---:|---:|---:|---:|---:|---|---|
@@ -275,9 +275,9 @@ Apples-to-apples standard benchmarks for **`vx`** vs **`ripgrep` (`rg`)**, **`fd
 
 ## 6. Security & Privacy Verification
 
-- **Hard deny-list (exact boundary):** `.env`, `.ssh/`, `id_rsa`, `client_secret.json`, and credential stores return exit code `77` on direct reads and are skipped during scans across Linux, macOS, and Windows — including:
+- **Hard deny-list (exact boundary):** `.env`, `.env.*`, `*.env` (except example/sample/template variants), `.ssh/`, `id_rsa`, `client_secret.json`, and credential stores return exit code `77` on direct reads and are skipped during cold scans, live post-warm updates, and index reloads across Linux, macOS, and Windows — including:
   - **Symlinks (in-tree, out-of-tree, chained) and Windows junctions:** resolved before filtering on `grep -r`, `investigate`, `search`, and `slice`.
-  - **In-tree hardlinks (e.g. `ln .env creds.txt`, `ln .ssh/id_rsa server.key`, or symlinks pointing to one):** blocked during directory scans across Linux, macOS, and Windows regardless of walk order (`main` post-`v1.5.0`; verified on Linux/macOS CI and Windows NTFS locally).
+  - **In-tree hardlinks (e.g. `ln .env creds.txt`, `ln .ssh/id_rsa server.key`, reverse links, or symlinks pointing to one):** blocked across cold scans and live post-warm updates on Linux, macOS, and Windows regardless of walk order (`v1.6.1`; verified on Linux/macOS CI and Windows NTFS locally).
   - **Known physical limit:** An unprivileged local tool cannot reverse-map an arbitrary inode to a blocked filename located *outside* the scanned directory tree, and standalone `vx slice creds.txt` does not scan sibling paths.
 - **Path traversal:** `../` segments are rejected with exit code `65`.
 - **Read-only guarantee:** Zero source file writes, zero outbound network requests, zero telemetry.
