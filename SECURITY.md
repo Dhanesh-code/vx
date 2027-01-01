@@ -6,26 +6,29 @@
 
 - **Strictly read-only:** `vx` never edits, renames, or deletes files inside your repositories.
 - **Zero telemetry & zero outbound network:** `vx` makes no network requests of any kind and works completely offline.
-- **Hard sensitive-file deny-list:** Credential files and secret stores (such as `.env`, `.ssh/`, `id_rsa`, `client_secret.json`, and browser credential stores) are blocked from reads — even if `--allow-sensitive` is passed — across `grep -r`, `investigate`, `search`, and `slice`:
-  - **Blocked:** sensitive names, resolved symlink targets (in-tree, out-of-tree, chained, and Windows junctions), and in-tree hardlinks (e.g. `ln .env creds.txt`, `ln .ssh/id_rsa server.key`, or symlinks pointing to one) during directory scans regardless of walk order.
-  - **Physical unprivileged limit:** an unprivileged local tool cannot reverse-map an arbitrary inode to a blocked filename located *outside* the scanned directory tree, and standalone `vx slice creds.txt` does not scan sibling paths.
+- **Hard sensitive-file deny-list:** Credential files and secret stores (such as `.env`, `.env.*`, `*.env` — excluding example/sample/template variants — `.ssh/`, `id_rsa`, `client_secret.json`, `.npmrc`, `.pypirc`, `.netrc`, `.git-credentials`, `*.p12`, `*.pfx`, and browser credential stores) are blocked from reads — even if `--allow-sensitive` is passed:
+  - **Blocked across all paths:** sensitive names (including Windows NTFS alternate data streams, trailing dots/spaces, and 8.3 short names), resolved symlink targets (in-tree, out-of-tree, chained, and Windows junctions), directory scans (cold and live post-warm across `grep -r`, `investigate`, `search`, `ctx`, `map`, `outline`), and direct single-file operations (`slice`, `outline`, `stat`, `grep -r <file>`).
+  - **Hardlinks:**
+    - **Windows (NTFS):** unprivileged volume-wide hardlink checking blocks ordinary-named hardlinks to sensitive files anywhere on the same NTFS volume across both directory scans and direct single-file commands. *(Falls back to the bounded parent/repo check on filesystems that do not support hardlink enumeration.)*
+    - **Linux & macOS:** blocked during directory scans (cold and live post-warm, regardless of walk order), **and** on direct single-file operations (`slice`, `outline`, `stat`, `grep -r <file>`) by checking the resolved target's parent directory (plus immediate sensitive subdirectories) and a bounded explicit `-r` / `.git` repo root / working-directory scan when link count `> 1`.
+  - **Physical unprivileged limit (Linux & macOS):** an unprivileged local process cannot reverse-map an arbitrary inode to a sensitive filename located *outside* the target's parent directory and scanned directory tree.
 - **Path-traversal protection:** `../` segments are rejected.
 - **Minimal MCP permissions:** `vx mcp` declares `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, and `openWorldHint: false`.
 - **What `vx` touches on disk:** Only the directories you explicitly ask it to search, plus its own per-user local cache/config directory (for local index/state files and settings).
 
 ## Verify It Yourself (Don't Just Trust Us)
 
-### 1. VirusTotal &amp; Checksums (`v1.6.1`)
+### 1. VirusTotal &amp; Checksums (`v1.6.2`)
 
 Every release archive ships with `SHA256SUMS.txt`. Updated VirusTotal scan links are added as each release is scanned:
 
 | Platform | Archive | SHA-256 | VirusTotal |
 | :--- | :--- | :--- | :--- |
-| Windows (x86_64) | `vx-windows-x86_64.zip` | `64f4ecf4aefee2d2e0ea05d39cd0ab2b4b3a138f8851e76e319794f774d2ff26` | [1 / 59](https://www.virustotal.com/gui/file/64f4ecf4aefee2d2e0ea05d39cd0ab2b4b3a138f8851e76e319794f774d2ff26) * |
-| Linux (x86_64) | `vx-linux-x86_64.tar.gz` | `9adf5312c4f4fea4beb9c5d55990102aceae9c157ae57e0ded24f8d37161ce45` | [0 / 60](https://www.virustotal.com/gui/file/9adf5312c4f4fea4beb9c5d55990102aceae9c157ae57e0ded24f8d37161ce45) |
-| macOS (arm64) | `vx-macos-arm64.tar.gz` | `b7f3b119756ddb7e8657f2b866534129aa8996436f409a588cfec94b80a012c3` | [0 / 63](https://www.virustotal.com/gui/file/b7f3b119756ddb7e8657f2b866534129aa8996436f409a588cfec94b80a012c3) |
+| Windows (x86_64) | `vx-windows-x86_64.zip` | `a3a8d68c9ee9ef415a869a5e7be77346ccab79dc191800345502b31100a099bc` | pending scan |
+| Linux (x86_64) | `vx-linux-x86_64.tar.gz` | `59788c4362469f85581f76f504ced5ca6218c08e34461411323287bbebe44c8d` | pending scan |
+| macOS (arm64) | `vx-macos-arm64.tar.gz` | `be12af43ca53929a3fc0c0099d7b26b63a04873f1a51b5bd54b6f80af45a6fb2` | pending scan |
 
-*\* Windows: 1 flag on an unsigned binary; the other 58 security vendors report clean.*
+*\* Current binaries are unsigned; verify SHA-256 against `SHA256SUMS.txt` before running.*
 
 ### 2. Verify Archive Checksums
 
@@ -65,7 +68,7 @@ vx slice /path/to/temp/.env 1-10
 
 ### 5. OS Signing Notice
 
-Current `v1.6.1` binaries are unsigned (no commercial Windows Authenticode certificate or macOS Apple notarization yet), so Windows SmartScreen or macOS Gatekeeper may show an unknown-publisher prompt on first run. Always compare your downloaded file against `SHA256SUMS.txt` and the VirusTotal links above before running it.
+Current `v1.6.2` binaries are unsigned (no commercial Windows Authenticode certificate or macOS Apple notarization yet), so Windows SmartScreen or macOS Gatekeeper may show an unknown-publisher prompt on first run. Always compare your downloaded file against `SHA256SUMS.txt` and the VirusTotal links above before running it.
 
 ## Reporting a Vulnerability
 
