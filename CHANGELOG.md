@@ -2,6 +2,25 @@
 
 All notable changes to public `vx` releases are documented here.
 
+## [1.6.0] — 2027-01-01
+
+### Security
+- **Consistent deny-list enforcement across directory scans (fixes [#1](https://github.com/Dhanesh-code/vx/issues/1)):** Resolved symlink targets (in-tree, out-of-tree, chained, and Windows junctions) and in-tree hardlinks (e.g. `ln .env creds.txt`, `ln .ssh/id_rsa server.key`, or symlinks pointing to one) are now blocked consistently across `grep -r`, `investigate`, `search`, and `slice` on Windows, Linux, and macOS, regardless of walk order or filesystem directory-entry reporting.
+- **Plain security boundary:** Updated `SECURITY.md`, `README.md`, and `BENCHMARKS.md` to state clearly what is guaranteed (sensitive names, resolved symlinks, and in-tree hardlinks during directory scans) and physical unprivileged limits (arbitrary inodes linked from *outside* the scanned directory tree cannot be reverse-mapped without elevated OS privileges, and standalone `vx slice` does not scan sibling paths).
+
+### Improved
+- **Faster `vx investigate`:** Drops from `~420–450 ms` in `v1.5.0` to **`3.47–6.01 ms` MCP** (`6.09–8.89 ms` CLI) on `rust-lang/rust` (`65k+` files) and **`14.71–15.86 ms` MCP** on `llvm/llvm-project` (`150k+` files) — **`95x–103x`** faster than `rg`.
+- **Faster `vx diff --stat`:** Clean-tree checks stay sub-millisecond (**`0.08–0.20 ms` MCP**, **`0.74–5.01 ms` CLI**) while active working trees with a small number of modified files avoid re-checking untouched files, keeping exact `git diff` output.
+- **Faster `vx ctx --symbols`, `outline`, and `batch`:** Cached directory outlines and symbol extraction cut `ctx --symbols` from `59–73 ms` down to **`6.89–9.83 ms` MCP** (`9.00–13.10 ms` CLI) and 4-command `batch --dedupe` from `66–76 ms` down to **`9.70–11.49 ms` MCP** (`11.40–15.15 ms` CLI).
+- **Faster cold first scans on Linux and macOS:** Linux cold first run on `torvalds/linux` (with OS page cache dropped) completes in **`12.75–13.09 s` vs `rg 16.16–16.21 s` (`1.24x–1.27x` faster cold)**; macOS ARM64 cold first run dropped from `5.96–8.12 s` down to **`1.08 s`** (`vs rg 0.92 s`).
+- **Faster file discovery vs `fd`:** Wildcard searches (`*.rs`, `*.toml`, `*.cpp`) beat `fd` across both CLI (**`1.0x–1.6x`**) and persistent MCP (**`7.5x–36.7x`**) while staying **`37x–110x`** faster than `rg --files`.
+- **Even cross-platform background behavior & multi-core throughput:** Consistent low-priority background indexing across Windows, Linux, and macOS so background updates stay out of the way of editors and compilers, improved throughput on large multi-pattern searches and concurrent MCP calls, and lower memory churn during initial loads.
+- **Honest full-surface benchmarks:** `BENCHMARKS.md` now reports both **CLI ms** and **MCP ms** across Windows, Linux, and macOS, uses real pipe-drained `ugrep` measurements (no implicit `/dev/null` early-exit), omits extrapolated MB/s on `-m 200` runs, and adds `llvm/llvm-project` (`150k+` files).
+
+### Fixed
+- `vx grep --and/--not` now properly parses `-b`/`--budget`, `-m`, `-t`/`-T`, `-g`/`--ext`, and `-A`/`-B`/`-C` flags across Windows, Linux, and macOS (previously `-b <N>` could be mistaken for the root path and fail with `code=69`).
+- Cross-platform concurrency stability fix under simultaneous read/write updates on ARM64 and low-core Linux hosts.
+
 ## [1.5.0] — 2026-12-30
 
 ### Added

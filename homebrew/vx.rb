@@ -4,19 +4,19 @@
 class Vx < Formula
   desc "Fast, read-only local code search CLI and single-tool stdio MCP server for AI coding agents"
   homepage "https://github.com/Dhanesh-code/vx"
-  version "1.5.0"
+  version "1.6.0"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/Dhanesh-code/vx/releases/download/v1.5.0/vx-macos-arm64.tar.gz"
-      sha256 "75d8fcad751d372bf75721e1599a79f60807e1e87e40f1b93a760cd3ce6bffdb"
+      url "https://github.com/Dhanesh-code/vx/releases/download/v1.6.0/vx-macos-arm64.tar.gz"
+      sha256 "cfcc741a4aa08f4f52e0ee46ad159c903f9ad7a0242e5756aee15d878c4a1702"
     end
   end
 
   on_linux do
     if Hardware::CPU.intel?
-      url "https://github.com/Dhanesh-code/vx/releases/download/v1.5.0/vx-linux-x86_64.tar.gz"
-      sha256 "88e23a062b1f753ff3da20f121bbcbeb8d4e7a61c6bafe5fc7b0858b4cdee40b"
+      url "https://github.com/Dhanesh-code/vx/releases/download/v1.6.0/vx-linux-x86_64.tar.gz"
+      sha256 "adbd74d9a7832801d72c34532497579e3f7888aa9c26a8bdc180742f0c07dd4f"
     end
   end
 
@@ -26,6 +26,6 @@ class Vx < Formula
   end
 
   test do
-    assert_match "1.5.0", shell_output("#{bin}/vx --version")
+    assert_match "1.6.0", shell_output("#{bin}/vx --version")
   end
 end

@@ -6,24 +6,26 @@
 
 - **Strictly read-only:** `vx` never edits, renames, or deletes files inside your repositories.
 - **Zero telemetry & zero outbound network:** `vx` makes no network requests of any kind and works completely offline.
-- **Hard sensitive-file deny-list:** Credential files and secret stores (such as `.env`, `.ssh/`, `id_rsa`, `client_secret.json`, and browser credential stores) are blocked from reads — including through symlinks and even if `--allow-sensitive` is passed.
+- **Hard sensitive-file deny-list:** Credential files and secret stores (such as `.env`, `.ssh/`, `id_rsa`, `client_secret.json`, and browser credential stores) are blocked from reads — even if `--allow-sensitive` is passed — across `grep -r`, `investigate`, `search`, and `slice`:
+  - **Blocked:** sensitive names, resolved symlink targets (in-tree, out-of-tree, chained, and Windows junctions), and in-tree hardlinks (e.g. `ln .env creds.txt`, `ln .ssh/id_rsa server.key`, or symlinks pointing to one) during directory scans regardless of walk order.
+  - **Physical unprivileged limit:** an unprivileged local tool cannot reverse-map an arbitrary inode to a blocked filename located *outside* the scanned directory tree, and standalone `vx slice creds.txt` does not scan sibling paths.
 - **Path-traversal protection:** `../` segments are rejected.
 - **Minimal MCP permissions:** `vx mcp` declares `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, and `openWorldHint: false`.
 - **What `vx` touches on disk:** Only the directories you explicitly ask it to search, plus its own per-user local cache/config directory (for local index/state files and settings).
 
 ## Verify It Yourself (Don't Just Trust Us)
 
-### 1. VirusTotal &amp; Checksums (`v1.5.0`)
+### 1. VirusTotal &amp; Checksums (`v1.6.0`)
 
 Every release archive ships with `SHA256SUMS.txt`. Updated VirusTotal scan links are added as each release is scanned:
 
 | Platform | Archive | SHA-256 | VirusTotal |
 | :--- | :--- | :--- | :--- |
-| Windows (x86_64) | `vx-windows-x86_64.zip` | `d89fb981228f0a55ff895064bd9a6f918e12505d9f4bbcf4c10e67c4f9b4fcc4` | [2 / 67](https://www.virustotal.com/gui/file/d89fb981228f0a55ff895064bd9a6f918e12505d9f4bbcf4c10e67c4f9b4fcc4) * |
-| Linux (x86_64) | `vx-linux-x86_64.tar.gz` | `88e23a062b1f753ff3da20f121bbcbeb8d4e7a61c6bafe5fc7b0858b4cdee40b` | [0 / 62](https://www.virustotal.com/gui/file/88e23a062b1f753ff3da20f121bbcbeb8d4e7a61c6bafe5fc7b0858b4cdee40b) |
-| macOS (arm64) | `vx-macos-arm64.tar.gz` | `75d8fcad751d372bf75721e1599a79f60807e1e87e40f1b93a760cd3ce6bffdb` | [0 / 50](https://www.virustotal.com/gui/file/75d8fcad751d372bf75721e1599a79f60807e1e87e40f1b93a760cd3ce6bffdb) |
+| Windows (x86_64) | `vx-windows-x86_64.zip` | `63120302f22c87b8e85abeb883c520364b9b8418848e94d3302cb223f849e4c3` | [1 / 49](https://www.virustotal.com/gui/file/63120302f22c87b8e85abeb883c520364b9b8418848e94d3302cb223f849e4c3) * |
+| Linux (x86_64) | `vx-linux-x86_64.tar.gz` | `adbd74d9a7832801d72c34532497579e3f7888aa9c26a8bdc180742f0c07dd4f` | [0 / 61](https://www.virustotal.com/gui/file/adbd74d9a7832801d72c34532497579e3f7888aa9c26a8bdc180742f0c07dd4f) |
+| macOS (arm64) | `vx-macos-arm64.tar.gz` | `cfcc741a4aa08f4f52e0ee46ad159c903f9ad7a0242e5756aee15d878c4a1702` | [0 / 63](https://www.virustotal.com/gui/file/cfcc741a4aa08f4f52e0ee46ad159c903f9ad7a0242e5756aee15d878c4a1702) |
 
-*\* Windows: 2 flags on an unsigned binary (Bkav Pro, DeepInstinct); the other 65 security vendors report clean.*
+*\* Windows: 1 flag on an unsigned binary (Bkav Pro); the other 48 security vendors report clean.*
 
 ### 2. Verify Archive Checksums
 
@@ -63,7 +65,7 @@ vx slice /path/to/temp/.env 1-10
 
 ### 5. OS Signing Notice
 
-Current `v1.5.0` binaries are unsigned (no commercial Windows Authenticode certificate or macOS Apple notarization yet), so Windows SmartScreen or macOS Gatekeeper may show an unknown-publisher prompt on first run. Always compare your downloaded file against `SHA256SUMS.txt` and the VirusTotal links above before running it.
+Current `v1.6.0` binaries are unsigned (no commercial Windows Authenticode certificate or macOS Apple notarization yet), so Windows SmartScreen or macOS Gatekeeper may show an unknown-publisher prompt on first run. Always compare your downloaded file against `SHA256SUMS.txt` and the VirusTotal links above before running it.
 
 ## Reporting a Vulnerability
 
