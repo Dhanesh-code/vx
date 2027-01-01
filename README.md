@@ -312,11 +312,11 @@ Because `vx` ships compiled binaries rather than source code, don't just take ou
 
 | Platform | Archive | SHA-256 | VirusTotal |
 | :--- | :--- | :--- | :--- |
-| **Windows** (x86_64) | `vx-windows-x86_64.zip` | `a3a8d68c9ee9ef415a869a5e7be77346ccab79dc191800345502b31100a099bc` | pending scan |
-| **Linux** (x86_64) | `vx-linux-x86_64.tar.gz` | `59788c4362469f85581f76f504ced5ca6218c08e34461411323287bbebe44c8d` | pending scan |
-| **macOS** (arm64) | `vx-macos-arm64.tar.gz` | `be12af43ca53929a3fc0c0099d7b26b63a04873f1a51b5bd54b6f80af45a6fb2` | pending scan |
+| **Windows** (x86_64) | `vx-windows-x86_64.zip` | `a3a8d68c9ee9ef415a869a5e7be77346ccab79dc191800345502b31100a099bc` | [1 / 66](https://www.virustotal.com/gui/file/a3a8d68c9ee9ef415a869a5e7be77346ccab79dc191800345502b31100a099bc) * |
+| **Linux** (x86_64) | `vx-linux-x86_64.tar.gz` | `59788c4362469f85581f76f504ced5ca6218c08e34461411323287bbebe44c8d` | [0 / 62](https://www.virustotal.com/gui/file/59788c4362469f85581f76f504ced5ca6218c08e34461411323287bbebe44c8d) |
+| **macOS** (arm64) | `vx-macos-arm64.tar.gz` | `be12af43ca53929a3fc0c0099d7b26b63a04873f1a51b5bd54b6f80af45a6fb2` | [0 / 61](https://www.virustotal.com/gui/file/be12af43ca53929a3fc0c0099d7b26b63a04873f1a51b5bd54b6f80af45a6fb2) |
 
-<sub>* Unsigned binaries; verify SHA-256 against <code>SHA256SUMS.txt</code> before running. Linux requires <code>glibc &gt;= 2.34</code> (Debian 12+, Ubuntu 22.04+, RHEL 9+); macOS ARM64 requires <code>macOS 11+</code>. Full self-verification commands in <a href="./SECURITY.md">SECURITY.md</a>.</sub>
+<sub>* Windows: 1 flag on an unsigned binary; the other 65 vendors report clean. Verify SHA-256 against <code>SHA256SUMS.txt</code> before running. Linux requires <code>glibc &gt;= 2.34</code> (Debian 12+, Ubuntu 22.04+, RHEL 9+); macOS ARM64 requires <code>macOS 11+</code>. Full self-verification commands in <a href="./SECURITY.md">SECURITY.md</a>.</sub>
 
 ---
 

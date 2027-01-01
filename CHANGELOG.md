@@ -4,16 +4,15 @@ All notable changes to public `vx` releases are documented here.
 
 ## [1.6.2] — 2027-01-02
 
-### Security
-- **Direct single-file hardlink blocking & handle-safe reads (Issue [#1](https://github.com/Dhanesh-code/vx/issues/1) follow-up):** Ordinary-named hardlinks to sensitive files (e.g. `creds.txt`, `sub/creds.txt`, `server.key`, or symlinks pointing to one) are now blocked on `slice`, single-file `outline`, `stat`, and `grep -r <file>` — with zero extra syscalls on normal files (link count `1`).
-  - **Windows (NTFS):** Checks volume-wide hardlinks unprivileged on the open file handle, along with resolved final paths (closing 8.3 short names, junctions, alternate data streams, and trailing dots/spaces).
-  - **Linux & macOS:** Checks the resolved target's parent directory (plus immediate sensitive subdirectories) and a bounded explicit `-r` / `.git` repo root / working-directory scan, opening regular files without following swapped symlinks.
-- **Tighter deny-list parity:** Unified deny-list checks across CLI and background service paths (adding `.npmrc`, `.pypirc`, `.netrc`, `.git-credentials`, `*.p12`, `*.pfx`, and non-template `*.env.*`, plus NUL-byte path rejection). Windows NTFS stream/trailing-character stripping stays scoped to Windows so literal Unix filenames like `foo:bar.env` stay blocked.
-- **Live-create & cross-file analysis parity:** Hardlink and reparse checks now also cover live single-file create events and cross-file relationship scanning.
-- **Clearer `SECURITY.md` wording:** Aligned Guarantee bullet 1 and release notes to state the exact unprivileged Windows vs Linux/macOS boundary plainly.
+Small patch following up on feedback from [Issue #1](https://github.com/Dhanesh-code/vx/issues/1).
 
-### Fixed
-- **Linux `GLIBC_2.39` stderr warning on Debian 12 / Ubuntu 22.04:** Linux release binaries are now built with a `GLIBC <= 2.34` baseline (automated ABI gate in release builds) — zero `weak version 'GLIBC_2.39' not found` warnings on Debian 12 (glibc 2.36), Ubuntu 22.04 (2.35), or RHEL 9 (2.34), with full performance retained. macOS ARM64 release builds also verify `minos <= 12.0` (`11.0`).
+- **Hardlinks on single-file commands:** `slice`, single-file `outline`, `stat`, and `grep -r <file>` now refuse ordinary-named hardlinks to sensitive files (and symlinks pointing at them) instead of only catching them during directory scans. Normal files with a single link don't pay any extra lookup cost.
+  - On Windows (NTFS), hardlinks are checked across the volume without admin privileges, along with 8.3 short names, junctions, alternate data streams, and trailing dots/spaces.
+  - On Linux and macOS, it checks the file's parent directory (plus immediate sensitive subfolders) and a bounded explicit `-r` / `.git` repo root / working directory, and skips swapped symlinks when opening the file.
+- **Tighter deny-list parity:** CLI and background checks now block the same set (including `.npmrc`, `.pypirc`, `.netrc`, `.git-credentials`, `*.p12`, `*.pfx`, and non-template `*.env.*`), plus live single-file creates and cross-file scans. Windows path trimming stays Windows-only so a Unix file like `foo:bar.env` still gets caught.
+- **No more `GLIBC_2.39` warning on Debian 12:** Linux builds now target `glibc >= 2.34` (checked automatically on every release), so Debian 12, Ubuntu 22.04, and RHEL 9 no longer print that warning to stderr. macOS ARM64 builds verify `macOS 11+`.
+- **Clearer docs:** Cleaned up `SECURITY.md` so the guarantees line up with what Linux/macOS can actually check without elevated privileges.
+- **VirusTotal (`v1.6.2`):** Windows `1 / 66` (unsigned binary; 65 clean), Linux `0 / 62`, macOS `0 / 61`.
 
 ## [1.6.1] — 2027-01-01 *(recommended upgrade — includes all `v1.6.0` improvements)*
 
