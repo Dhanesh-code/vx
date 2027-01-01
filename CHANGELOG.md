@@ -2,7 +2,14 @@
 
 All notable changes to public `vx` releases are documented here.
 
-## [1.6.0] — 2027-01-01
+## [1.6.1] — 2027-01-01 *(recommended security patch over `v1.6.0`)*
+
+### Security
+- **Closed live-update deny-list gap (Issue [#1](https://github.com/Dhanesh-code/vx/issues/1) deep follow-up):** Sensitive files, resolved symlinks, and in-tree hardlinks (including reverse links such as linking an existing file to `.env`) created or modified *after* a repository is already indexed are now blocked and evicted consistently across Windows, Linux, and macOS during live updates, reloads, `grep -r`, `investigate`, `search`, and `slice`.
+- **Consistent `*.env` blocking:** Daemon checks now match named `*.env` files (e.g. `prod.env`), keeping `*.example.env`, `*.sample.env`, and `*.template.env` allowed — matching CLI behavior across all three OSes.
+- **Expanded cross-platform regression tests:** CI on Linux and macOS (and local NTFS verification on Windows) now covers live post-warm creation of `.env`, `prod.env`, `.ssh/id_rsa`, in-tree/out-of-tree symlinks, hardlinks, and symlink-to-hardlink chains across `grep`, `-uuu`, `investigate`, and `slice`.
+
+## [1.6.0] — 2027-01-01 *(superseded by `v1.6.1`)*
 
 ### Security
 - **Consistent deny-list enforcement across directory scans (fixes [#1](https://github.com/Dhanesh-code/vx/issues/1)):** Resolved symlink targets (in-tree, out-of-tree, chained, and Windows junctions) and in-tree hardlinks (e.g. `ln .env creds.txt`, `ln .ssh/id_rsa server.key`, or symlinks pointing to one) are now blocked consistently across `grep -r`, `investigate`, `search`, and `slice` on Windows, Linux, and macOS, regardless of walk order or filesystem directory-entry reporting.

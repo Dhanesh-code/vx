@@ -15,17 +15,17 @@
 
 ## Verify It Yourself (Don't Just Trust Us)
 
-### 1. VirusTotal &amp; Checksums (`v1.6.0`)
+### 1. VirusTotal &amp; Checksums (`v1.6.1`)
 
 Every release archive ships with `SHA256SUMS.txt`. Updated VirusTotal scan links are added as each release is scanned:
 
 | Platform | Archive | SHA-256 | VirusTotal |
 | :--- | :--- | :--- | :--- |
-| Windows (x86_64) | `vx-windows-x86_64.zip` | `63120302f22c87b8e85abeb883c520364b9b8418848e94d3302cb223f849e4c3` | [1 / 49](https://www.virustotal.com/gui/file/63120302f22c87b8e85abeb883c520364b9b8418848e94d3302cb223f849e4c3) * |
-| Linux (x86_64) | `vx-linux-x86_64.tar.gz` | `adbd74d9a7832801d72c34532497579e3f7888aa9c26a8bdc180742f0c07dd4f` | [0 / 61](https://www.virustotal.com/gui/file/adbd74d9a7832801d72c34532497579e3f7888aa9c26a8bdc180742f0c07dd4f) |
-| macOS (arm64) | `vx-macos-arm64.tar.gz` | `cfcc741a4aa08f4f52e0ee46ad159c903f9ad7a0242e5756aee15d878c4a1702` | [0 / 63](https://www.virustotal.com/gui/file/cfcc741a4aa08f4f52e0ee46ad159c903f9ad7a0242e5756aee15d878c4a1702) |
+| Windows (x86_64) | `vx-windows-x86_64.zip` | `64f4ecf4aefee2d2e0ea05d39cd0ab2b4b3a138f8851e76e319794f774d2ff26` | [Scan pending](https://www.virustotal.com/gui/file/64f4ecf4aefee2d2e0ea05d39cd0ab2b4b3a138f8851e76e319794f774d2ff26) |
+| Linux (x86_64) | `vx-linux-x86_64.tar.gz` | `9adf5312c4f4fea4beb9c5d55990102aceae9c157ae57e0ded24f8d37161ce45` | [Scan pending](https://www.virustotal.com/gui/file/9adf5312c4f4fea4beb9c5d55990102aceae9c157ae57e0ded24f8d37161ce45) |
+| macOS (arm64) | `vx-macos-arm64.tar.gz` | `b7f3b119756ddb7e8657f2b866534129aa8996436f409a588cfec94b80a012c3` | [Scan pending](https://www.virustotal.com/gui/file/b7f3b119756ddb7e8657f2b866534129aa8996436f409a588cfec94b80a012c3) |
 
-*\* Windows: 1 flag on an unsigned binary (Bkav Pro); the other 48 security vendors report clean.*
+*\* Unsigned binaries; verify against `SHA256SUMS.txt`. Updated VirusTotal counts will be posted once the scan completes (previous `v1.6.0` build: Windows `1/49` Bkav Pro, Linux `0/61`, macOS `0/63`).*
 
 ### 2. Verify Archive Checksums
 
@@ -65,7 +65,7 @@ vx slice /path/to/temp/.env 1-10
 
 ### 5. OS Signing Notice
 
-Current `v1.6.0` binaries are unsigned (no commercial Windows Authenticode certificate or macOS Apple notarization yet), so Windows SmartScreen or macOS Gatekeeper may show an unknown-publisher prompt on first run. Always compare your downloaded file against `SHA256SUMS.txt` and the VirusTotal links above before running it.
+Current `v1.6.1` binaries are unsigned (no commercial Windows Authenticode certificate or macOS Apple notarization yet), so Windows SmartScreen or macOS Gatekeeper may show an unknown-publisher prompt on first run. Always compare your downloaded file against `SHA256SUMS.txt` and the VirusTotal links above before running it.
 
 ## Reporting a Vulnerability
 
